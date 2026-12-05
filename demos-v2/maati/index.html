@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>माटी जन सेवा संस्थान - डेमो वेबसाइट | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700;800&family=Mukta:wght@400;500;600;700&family=Kalam:wght@700&display=swap">
+<style>
+:root{--paper:#f6efe3;--paper2:#efe4d1;--ink:#2a1c13;--ink2:#5a4636;--clay:#b4532a;--clay2:#d9773f;--leaf:#2f5d50;--gold:#c99a3b;--r:6px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Mukta,system-ui,sans-serif;font-size:18.5px;line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Noto Serif Devanagari",serif;font-weight:800;line-height:1.3;margin:0}
+p{margin:0}
+.wrap{max-width:1220px;margin:0 auto;padding:0 26px}
+.kicker{font-family:Kalam,cursive;color:var(--clay);font-size:24px;line-height:1}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 17px Mukta;padding:14px 28px;border-radius:var(--r);border:2px solid transparent;cursor:pointer;transition:.25s}
+.btn-clay{background:var(--clay);color:#fff}.btn-clay:hover{background:#923f1c}
+.btn-ink{border-color:var(--ink);color:var(--ink)}.btn-ink:hover{background:var(--ink);color:var(--paper)}
+.btn-light{border-color:rgba(255,255,255,.7);color:#fff}.btn-light:hover{background:#fff;color:var(--ink)}
+
+/* header: split nav around centred logo */
+.top{background:var(--leaf);color:#e7efe9;font-size:14.5px}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+header{background:var(--paper);border-bottom:1px solid rgba(42,28,19,.14);position:sticky;top:0;z-index:40}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:92px;gap:20px}
+.hd nav{display:flex;gap:30px;font-weight:600;font-size:17px}
+.hd nav.r{justify-content:flex-end;align-items:center}
+.hd nav a:not(.btn){position:relative}
+.hd nav a.on::after,.hd nav a:not(.btn):hover::after{content:"";position:absolute;left:50%;bottom:-6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--clay)}
+.logo{display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo svg{width:46px;height:46px;margin-bottom:2px}
+.logo b{font-family:"Noto Serif Devanagari",serif;font-size:21px;line-height:1.1}
+.logo small{font-size:12px;letter-spacing:.12em;color:var(--ink2)}
+.hd .btn{padding:10px 20px;font-size:16px}
+.burger{display:none;background:none;border:0;cursor:pointer;justify-self:end}
+.burger span{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 130px);min-height:640px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(1.04);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,18,8,.86) 0%,rgba(32,18,8,.55) 45%,rgba(32,18,8,.05) 75%),linear-gradient(0deg,rgba(32,18,8,.6),transparent 40%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:80px;display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:end}
+.hero .kicker{color:#f3b27c}
+.hero h1{font-size:clamp(40px,5.4vw,74px);margin:14px 0 20px;max-width:760px}
+.hero h1 span{color:#f3b27c}
+.hero .lead{font-size:20px;max-width:560px;opacity:.92}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.index{border-left:1px solid rgba(255,255,255,.35);padding-left:24px;font-size:16px}
+.index p{opacity:.7;margin-bottom:10px;letter-spacing:.06em}
+.index a{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.index a:hover{color:#f3b27c}
+
+/* marquee */
+.marq{background:var(--clay);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Noto Serif Devanagari",serif;font-weight:700;font-size:22px}
+.marq div{display:inline-block;animation:run 32s linear infinite}
+.marq span{margin:0 26px}.marq i{font-style:normal;color:#f7c79a}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* intro */
+.sec{padding:110px 0}
+.intro{display:grid;grid-template-columns:1.3fr .9fr;gap:80px;align-items:center}
+.intro h2{font-size:clamp(32px,3.6vw,48px);margin:14px 0 26px}
+.intro .drop::first-letter{float:left;font-family:"Noto Serif Devanagari",serif;font-size:78px;line-height:.9;padding:8px 12px 0 0;color:var(--clay);font-weight:800}
+.intro p+p{margin-top:16px}
+.sign{display:flex;align-items:center;gap:16px;margin-top:30px}
+.sign .av{width:58px;height:58px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.sign b{display:block;font-family:Kalam,cursive;font-size:26px;line-height:1.1}
+.sign span{font-size:15px;color:var(--ink2)}
+.arch{position:relative}
+.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:300px 300px var(--r) var(--r)}
+.arch::before{content:"";position:absolute;inset:-14px;border:1.5px solid var(--clay);border-radius:314px 314px 12px 12px}
+.arch .stamp{position:absolute;left:-40px;bottom:40px;width:130px;height:130px;border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center;box-shadow:0 10px 30px rgba(42,28,19,.2)}
+.stamp b{display:block;font-family:"Noto Serif Devanagari",serif;font-size:36px;color:var(--clay);line-height:1}
+.stamp span{font-size:13px;line-height:1.2;color:var(--ink2)}
+
+/* rangoli divider */
+.div{display:flex;align-items:center;gap:18px;justify-content:center;color:var(--clay);margin:0 auto}
+.div::before,.div::after{content:"";height:1px;width:120px;background:currentColor;opacity:.5}
+.div svg{width:44px;height:44px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:60px}
+.nums div{padding:10px 20px}
+.nums div+div{border-left:1px dashed rgba(42,28,19,.3)}
+.nums b{display:block;font-family:"Noto Serif Devanagari",serif;font-size:clamp(40px,4.6vw,62px);color:var(--leaf);line-height:1.1}
+.nums span{color:var(--ink2);font-size:17px}
+
+/* bento */
+.bhead{text-align:center;max-width:720px;margin:0 auto 54px}
+.bhead h2{font-size:clamp(32px,3.8vw,50px);margin-top:12px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px}
+.tile{position:relative;overflow:hidden;border-radius:var(--r);color:#fff;display:flex;align-items:flex-end}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(32,18,8,.82))}
+.tile:hover img{transform:scale(1.07)}
+.tile .t{position:relative;z-index:1;padding:22px 24px}
+.tile small{font-family:Kalam,cursive;font-size:20px;color:#f7c79a}
+.tile h3{font-size:26px}
+.tile p{font-size:16px;opacity:.9;max-width:420px}
+.t1{grid-column:span 7;grid-row:span 3}.t1 h3{font-size:36px}
+.t2{grid-column:span 5;grid-row:span 2}
+.t3{grid-column:span 5;grid-row:span 2}
+.t4{grid-column:span 7;grid-row:span 1;background:var(--leaf)}.t4::after{display:none}
+.t4 .t{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px}
+.t4 h3{font-size:24px}
+
+/* quote */
+.quote{background:var(--leaf);color:#f1ece2;text-align:center;padding:110px 0;position:relative;overflow:hidden}
+.quote::before,.quote::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.quote::before{left:-160px;top:-160px}.quote::after{right:-160px;bottom:-160px}
+.quote blockquote{font-family:"Noto Serif Devanagari",serif;font-weight:700;font-size:clamp(26px,3.2vw,42px);line-height:1.5;max-width:900px;margin:22px auto 26px}
+.quote cite{font-style:normal;font-family:Kalam,cursive;font-size:24px;color:#f3b27c}
+
+/* donate */
+.don{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--paper2);border-radius:var(--r);overflow:hidden}
+.don .ph{position:relative;min-height:560px}
+.don .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.don .bx{padding:60px 56px}
+.don h2{font-size:clamp(30px,3.2vw,42px);margin:12px 0 14px}
+.don .lead{color:var(--ink2);margin-bottom:26px}
+.ladder{display:grid;gap:10px}
+.lad{display:flex;align-items:center;gap:18px;background:var(--paper);border:2px solid transparent;border-radius:var(--r);padding:14px 18px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.2s}
+.lad b{font-family:"Noto Serif Devanagari",serif;font-size:26px;color:var(--clay);min-width:110px}
+.lad:hover{border-color:rgba(180,83,42,.4)}
+.lad.on{border-color:var(--clay);background:#fff}
+.don .btn-clay{margin-top:22px;width:100%;justify-content:center;font-size:19px;padding:16px}
+.dmsg{display:none;margin-top:12px;background:#e7efe9;color:var(--leaf);padding:12px 14px;border-radius:var(--r);font-size:15px}
+.dmsg.show{display:block}
+.don .small{font-size:14.5px;color:var(--ink2);margin-top:14px}
+
+/* events */
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.ev a{padding:30px 28px 34px;border-right:1px solid rgba(42,28,19,.2);transition:background .3s}
+.ev a:last-child{border-right:0}
+.ev a:hover{background:var(--paper2)}
+.ev .d{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.ev .d b{font-family:"Noto Serif Devanagari",serif;font-size:54px;line-height:1;color:var(--clay)}
+.ev .d span{font-size:16px;color:var(--ink2);line-height:1.2}
+.ev h3{font-size:23px;margin-bottom:8px}
+.ev p{font-size:16.5px;color:var(--ink2)}
+
+/* footer */
+footer{background:var(--ink);color:#cdbfae;padding:90px 0 30px;font-size:16.5px}
+.fbig{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fbig h2{color:var(--paper);font-size:clamp(30px,4vw,54px);max-width:700px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding:50px 0}
+footer h4{color:#f3b27c;font-family:Kalam,cursive;font-size:22px;font-weight:700;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.credit{font-size:12px;color:#8f8070;margin-top:12px;line-height:1.5}
+
+.demo-ribbon{position:fixed;left:16px;bottom:16px;z-index:90;background:#0B3D2E;color:#F4E6C2;font:600 13px/1.2 system-ui,sans-serif;padding:10px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.3);border:1px solid #C9A45C}
+.demo-ribbon b{background:#C9A45C;color:#0B3D2E;padding:2px 7px;border-radius:10px;font-size:11px;margin-right:6px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);border:0;cursor:pointer}
+.wa svg{width:30px;height:30px;fill:#fff}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq div,.hero>img{animation:none}}
+@media (max-width:1000px){
+ .hd{grid-template-columns:1fr auto;height:80px}.hd nav{display:none}.burger{display:block}
+ .logo{flex-direction:row;align-items:center;gap:10px;text-align:left}.logo svg{margin:0;width:40px;height:40px}.logo small{display:none}.logo b{font-size:19px}
+ .hero::after{background:linear-gradient(0deg,rgba(32,18,8,.9) 10%,rgba(32,18,8,.55) 60%,rgba(32,18,8,.25))}
+ header.open .hd nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;background:var(--paper);padding:0 26px;gap:0;box-shadow:0 20px 30px -10px rgba(0,0,0,.15)}
+ header.open .hd nav.l{top:80px;padding-top:10px}header.open .hd nav.r{top:calc(80px + 188px);padding-bottom:20px;align-items:stretch}
+ header.open .hd nav a{padding:10px 0;border-bottom:1px solid rgba(42,28,19,.1)}
+ .hero .wrap{grid-template-columns:1fr}.index{display:none}
+ .intro,.don{grid-template-columns:1fr}.arch{max-width:420px;margin:0 auto}.arch .stamp{left:-10px}
+ .nums{grid-template-columns:1fr 1fr;gap:30px 0}.nums div:nth-child(3){border-left:0}
+ .bento{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.t1,.t2,.t3,.t4{grid-column:span 2;grid-row:span 1}.t4{grid-row:span 1;min-height:auto}
+ .ev{grid-template-columns:1fr}.ev a{border-right:0;border-bottom:1px solid rgba(42,28,19,.2)}
+ .don .ph{min-height:320px}.don .bx{padding:40px 26px}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .sec{padding:80px 0}
+ .top .wrap span:last-child{display:none}
+}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}.t4 .t{flex-direction:column;align-items:flex-start}.lad b{min-width:80px;font-size:22px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>☎ +91 98XXX XXXXX &nbsp;·&nbsp; ✉ contact@example.org</span><span>पंजीकृत ट्रस्ट · 12A एवं 80G · NGO दर्पण</span></div></div>
+<header id="hd">
+ <div class="wrap hd">
+  <nav class="l"><a class="on" href="#">होम</a><a href="#parichay">परिचय</a><a href="#kaam">हमारा काम</a></nav>
+  <a class="logo" href="#"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M10 30c4 6 24 6 28 0-2 9-26 9-28 0z" fill="#b4532a"/><path d="M24 10c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="#2f5d50"/><circle cx="24" cy="23" r="2.4" fill="#f6efe3"/></svg><b>माटी जन सेवा संस्थान</b><small>जयपुर, राजस्थान</small></a>
+  <nav class="r"><a href="#samachar">समाचार</a><a href="#sampark">संपर्क</a><a class="btn btn-clay" href="#daan">दान करें</a></nav>
+  <button class="burger" aria-label="मेन्यू" onclick="document.getElementById('hd').classList.toggle('open')"><span></span><span></span><span></span></button>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <img src="../img/raj-women.jpg" alt="राजस्थान के गाँव की गली में महिलाएँ">
+ <div class="wrap">
+  <div class="rv">
+   <p class="kicker">2015 से गाँव-गाँव</p>
+   <h1>माटी से जुड़े हैं, <span>हर घर तक</span> पहुँचते हैं।</h1>
+   <p class="lead">शिक्षा, स्वास्थ्य और महिलाओं की आमदनी के लिए राजस्थान के 30 गाँवों में, गाँव वालों के साथ मिलकर काम।</p>
+   <div class="ctas"><a class="btn btn-clay" href="#daan">अभी दान करें</a><a class="btn btn-light" href="#sampark">स्वयंसेवक बनें</a></div>
+  </div>
+  <div class="index rv"><p>हमारा काम</p><a href="#kaam">शाम की पाठशाला <span>01</span></a><a href="#kaam">स्वास्थ्य शिविर <span>02</span></a><a href="#kaam">महिला बचत समूह <span>03</span></a><a href="#kaam">स्वच्छ गाँव <span>04</span></a></div>
+ </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div><span>शिक्षा</span><i>✺</i><span>स्वास्थ्य</span><i>✺</i><span>महिला सशक्तिकरण</span><i>✺</i><span>स्वच्छ गाँव</span><i>✺</i><span>लोक कला</span><i>✺</i><span>युवा शक्ति</span><i>✺</i><span>शिक्षा</span><i>✺</i><span>स्वास्थ्य</span><i>✺</i><span>महिला सशक्तिकरण</span><i>✺</i><span>स्वच्छ गाँव</span><i>✺</i><span>लोक कला</span><i>✺</i><span>युवा शक्ति</span><i>✺</i></div></div>
+
+<section class="sec" id="parichay">
+ <div class="wrap">
+  <div class="intro">
+   <div class="rv">
+    <p class="kicker">हमारी कहानी</p>
+    <h2>नीम के पेड़ के नीचे शुरू हुई एक छोटी-सी पाठशाला</h2>
+    <p class="drop">दस साल पहले गाँव के बच्चे हर शाम खाली बैठे रहते थे, क्योंकि घर पर पढ़ाने वाला कोई नहीं था। हमने 20 बच्चों के साथ नीम के पेड़ के नीचे एक शाम की कक्षा शुरू की।</p>
+    <p>आज वही कक्षा 30 गाँवों तक फैल चुकी है। शिक्षक, डॉक्टर, कॉलेज के छात्र और गाँव की महिलाएँ, सब इस काम का हिस्सा हैं। हम लोगों के लिए नहीं, लोगों के साथ काम करते हैं।</p>
+    <div class="sign"><span class="av">रश</span><div><b>रमेश शर्मा</b><span>संस्थापक एवं अध्यक्ष</span></div></div>
+   </div>
+   <div class="arch rv"><img src="../img/chari.jpg" alt="राजस्थानी लोक नृत्य" style="object-position:center 30%"><div class="stamp"><div><b>10</b><span>साल की<br>सेवा</span></div></div></div>
+  </div>
+  <div class="nums rv">
+   <div><b>1,200+</b><span>बच्चे पढ़ रहे हैं</span></div>
+   <div><b>85</b><span>स्वास्थ्य शिविर</span></div>
+   <div><b>40+</b><span>महिला बचत समूह</span></div>
+   <div><b>30</b><span>गाँवों तक पहुँच</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="div"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="5"/><path d="M24 4c4 6 4 10 0 15-4-5-4-9 0-15zM24 44c-4-6-4-10 0-15 4 5 4 9 0 15zM4 24c6-4 10-4 15 0-5 4-9 4-15 0zM44 24c-6 4-10 4-15 0 5-4 9-4 15 0z"/><path d="M10 10l7 7M38 38l-7-7M38 10l-7 7M10 38l7-7" stroke-linecap="round"/></svg></div>
+
+<section class="sec" id="kaam">
+ <div class="wrap">
+  <div class="bhead rv"><p class="kicker">हम क्या करते हैं</p><h2>हर हफ़्ते, हर गाँव में, लगातार</h2></div>
+  <div class="bento">
+   <a class="tile t1 rv" href="#"><img src="../img/school.jpg" alt=""><div class="t"><small>01 · शिक्षा</small><h3>शाम की पाठशाला</h3><p>हफ़्ते में छह दिन, 1,200 बच्चों को पढ़ाई, किताबें और स्कूल किट, ताकि कोई बच्चा स्कूल न छोड़े।</p></div></a>
+   <a class="tile t2 rv" href="#"><img src="../img/health-camp.jpg" alt=""><div class="t"><small>02 · स्वास्थ्य</small><h3>मुफ़्त स्वास्थ्य शिविर</h3></div></a>
+   <a class="tile t3 rv" href="#"><img src="../img/tribal-women.jpg" alt="" style="object-position:center 25%"><div class="t"><small>03 · महिलाएँ</small><h3>महिला बचत समूह</h3></div></a>
+   <a class="tile t4 rv" href="#"><div class="t"><div><small>04 · पर्यावरण</small><h3>स्वच्छ और हरा-भरा गाँव</h3></div><span class="btn btn-light">सारे कार्यक्रम →</span></div></a>
+  </div>
+ </div>
+</section>
+
+<section class="quote">
+ <div class="wrap rv">
+  <p class="kicker" style="color:#f3b27c">हमारा विश्वास</p>
+  <blockquote>“जब गाँव खुद आगे आता है, तभी बदलाव टिकता है। हम बस पहला दीया जलाते हैं।”</blockquote>
+  <cite>- रमेश शर्मा, संस्थापक</cite>
+ </div>
+</section>
+
+<section class="sec" id="daan">
+ <div class="wrap">
+  <div class="don rv">
+   <div class="ph"><img src="../img/red-soil.jpg" alt="गाँव के बच्चे"></div>
+   <div class="bx">
+    <p class="kicker">दान करें</p>
+    <h2>आपका एक दान, किसी का पूरा साल</h2>
+    <p class="lead">हर दान पर 80G की रसीद WhatsApp पर मिलती है। हर साल का हिसाब इसी वेबसाइट पर।</p>
+    <div class="ladder">
+     <button class="lad" type="button" data-a="500"><b>₹500</b><span>एक बच्चे की पूरी स्कूल किट</span></button>
+     <button class="lad on" type="button" data-a="1100"><b>₹1,100</b><span>5 बच्चों की एक महीने की पढ़ाई</span></button>
+     <button class="lad" type="button" data-a="2500"><b>₹2,500</b><span>एक स्वास्थ्य शिविर की दवाइयाँ</span></button>
+     <button class="lad" type="button" data-a="5100"><b>₹5,100</b><span>महिला समूह के लिए सिलाई मशीन</span></button>
+    </div>
+    <button class="btn btn-clay" type="button" id="give">₹1,100 दान करें</button>
+    <div class="dmsg" id="dmsg">डेमो: आपकी वेबसाइट पर यहाँ से UPI / पेमेंट पेज खुलेगा और रसीद अपने आप जाएगी।</div>
+    <p class="small">UPI · डेबिट/क्रेडिट कार्ड · नेट बैंकिंग · बैंक ट्रांसफ़र</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="samachar" style="padding-top:0">
+ <div class="wrap">
+  <div class="bhead rv" style="text-align:left;margin-left:0"><p class="kicker">ताज़ा ख़बर</p><h2>आने वाले कार्यक्रम और समाचार</h2></div>
+  <div class="ev rv">
+   <a href="#"><div class="d"><b>14</b><span>दिसंबर<br>2026</span></div><h3>सर्दी कंबल वितरण</h3><p>बस्सी और चाकसू के 12 गाँवों में 800 परिवारों तक कंबल पहुँचाए जाएँगे।</p></a>
+   <a href="#"><div class="d"><b>05</b><span>जनवरी<br>2027</span></div><h3>मुफ़्त नेत्र जाँच शिविर</h3><p>जयपुर के डॉक्टरों के साथ आँखों की जाँच और ज़रूरतमंदों को चश्मे।</p></a>
+   <a href="#"><div class="d"><b>26</b><span>जनवरी<br>2027</span></div><h3>गणतंत्र दिवस समारोह</h3><p>सभी पाठशालाओं के बच्चों के गीत, नाटक और संविधान क्विज़।</p></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer id="sampark">
+ <div class="wrap">
+  <div class="fbig"><h2>गाँव बदलने के इस सफ़र में आप भी साथ चलिए।</h2><a class="btn btn-clay" href="#daan">दान करें</a></div>
+  <div class="fgrid">
+   <div><h4>माटी जन सेवा संस्थान</h4><p>2015 से ग्रामीण राजस्थान में शिक्षा, स्वास्थ्य और सम्मान के लिए काम करने वाला पंजीकृत सार्वजनिक धर्मार्थ ट्रस्ट।</p></div>
+   <div><h4>जानिए</h4><ul><li><a href="#parichay">परिचय</a></li><li><a href="#kaam">हमारा काम</a></li><li><a href="#samachar">समाचार</a></li><li><a href="#">वार्षिक रिपोर्ट</a></li></ul></div>
+   <div><h4>जुड़िए</h4><ul><li><a href="#daan">दान करें</a></li><li><a href="#">स्वयंसेवक बनें</a></li><li><a href="#">CSR साझेदारी</a></li><li><a href="#">गैलरी</a></li></ul></div>
+   <div><h4>संपर्क</h4><ul><li>12, सेवा मार्ग, मालवीय नगर, जयपुर</li><li>+91 98XXX XXXXX</li><li>contact@example.org</li><li>पंजीकरण सं. XXXX/2015</li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 माटी जन सेवा संस्थान (डेमो)। सर्वाधिकार सुरक्षित।</span><span>गोपनीयता नीति · नियम व शर्तें</span></div>
+  <p class="credit">डेमो वेबसाइट: Arvexa Filings। संस्था का नाम, नंबर और आँकड़े सिर्फ़ नमूने हैं। Photos: Wikimedia Commons - McKay Savage (CC BY 2.0), Yann (CC BY-SA 4.0), Ministry of I&amp;B (GODL-India), Dashrathgoyal85 (CC BY-SA 4.0), Kingshukchakravarty (CC BY 4.0), Pierre André Leclercq (CC BY 4.0).</p>
+ </div>
+</footer>
+
+<a class="demo-ribbon" href="/catalogue/"><b>DEMO</b>नया डिज़ाइन B · माटी</a>
+<button class="wa" type="button" aria-label="WhatsApp" onclick="document.getElementById('dmsg').classList.add('show');location.hash='daan'"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1.1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.1 1.3c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3z"/></svg></button>
+<script>
+(function(){
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -60px 0px'});
+ document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+ var give=document.getElementById('give');
+ document.querySelectorAll('.lad').forEach(function(b){b.onclick=function(){document.querySelectorAll('.lad').forEach(function(x){x.classList.remove('on')});b.classList.add('on');give.textContent='₹'+(+b.dataset.a).toLocaleString('en-IN')+' दान करें'}});
+ give.onclick=function(){document.getElementById('dmsg').classList.add('show')};
+})();
+</script>
+</body>
+</html>
