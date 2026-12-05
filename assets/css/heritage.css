@@ -338,12 +338,12 @@ html.shot .svc-bg{animation:none}
 .step .rn{transition:color .4s}
 .step:hover .rn{color:var(--gold)}
 /* Service page hero: content neeche se aaye */
-.page-hero .wrap>*{animation:h-up .8s ease both}
-.page-hero .wrap>*:nth-child(2){animation-delay:.08s}
-.page-hero .wrap>*:nth-child(3){animation-delay:.16s}
-.page-hero .wrap>*:nth-child(4){animation-delay:.24s}
-.page-hero .wrap>*:nth-child(5){animation-delay:.32s}
-@keyframes h-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.page-hero .wrap>*{animation:h-up .45s ease both}
+.page-hero .wrap>*:nth-child(2){animation-delay:.04s}
+.page-hero .wrap>*:nth-child(3){animation-delay:.08s}
+.page-hero .wrap>*:nth-child(4){animation-delay:.12s}
+.page-hero .wrap>*:nth-child(5){animation-delay:.16s}
+@keyframes h-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 html.shot *,html.shot *::before,html.shot *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 

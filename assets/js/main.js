@@ -82,6 +82,12 @@ var ARVEXA = {
   var els = document.querySelectorAll(".reveal");
   var shot = /[?&]shot=1/.test(location.search); // screenshot mode (check ke liye)
   if (shot) document.documentElement.classList.add("shot");
+  // jo pehle screen pe dikh raha hai wo TURANT dikhe (intezaar nahi); fade sirf scroll karke aane walon pe
+  var vh = window.innerHeight || 800;
+  els = Array.prototype.filter.call(els, function (el) {
+    if (el.getBoundingClientRect().top < vh) { el.classList.add("now", "in"); return false; }
+    return true;
+  });
   if ("IntersectionObserver" in window && !shot) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
