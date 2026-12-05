@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Rise Foundation - Demo NGO website | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+:root{--bg:#0e0f12;--card:#17191e;--line:#262931;--tx:#ecebe6;--mut:#9c9ea6;--amb:#ffb000;--amb2:#ff7a00;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.65}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}p{margin:0}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0;line-height:1;letter-spacing:-.03em;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:60px;font:700 15.5px Inter;transition:.25s;border:0;cursor:pointer}
+.btn-a{background:var(--amb);color:#111}.btn-a:hover{background:#ffc53d;transform:translateY(-2px)}
+.btn-o{box-shadow:inset 0 0 0 1.5px #3a3d46;color:var(--tx)}.btn-o:hover{box-shadow:inset 0 0 0 1.5px var(--amb);color:var(--amb)}
+.lab{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
+.lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amb);box-shadow:0 0 12px var(--amb)}
+header{position:sticky;top:0;z-index:40;background:rgba(14,15,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header.sc{border-color:var(--line)}
+.hd{display:flex;align-items:center;height:76px;gap:20px}
+.logo{font:800 26px "Bricolage Grotesque";letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo span{width:12px;height:26px;background:linear-gradient(var(--amb),var(--amb2));border-radius:3px;transform:skew(-14deg)}
+nav{margin-left:auto;display:flex;gap:28px;font-weight:500;font-size:15px;color:var(--mut)}
+nav a:hover{color:var(--tx)}
+.hd .btn{padding:11px 20px}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer}.burger span{display:block;width:24px;height:2px;background:var(--tx);margin:6px 0}
+/* hero */
+.hero{padding:70px 0 40px}
+.big{font-size:clamp(90px,21vw,330px);line-height:.82;letter-spacing:-.06em;background:url(../img/smiling-girls.jpg) center 40%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;margin-left:-.04em}
+.hrow{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:end;margin-top:34px}
+.hrow h1{font-size:clamp(32px,3.6vw,52px);font-weight:700}
+.hrow h1 em{font-style:normal;color:var(--amb)}
+.hrow p{color:var(--mut);font-size:18px;margin-bottom:24px}
+.hrow .ctas{display:flex;gap:12px;flex-wrap:wrap}
+/* marquee numbers */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;margin-top:70px}
+.mq div{display:flex;width:max-content;animation:m 30s linear infinite}
+.mq span{font:700 clamp(26px,3vw,40px) "Bricolage Grotesque";padding:22px 34px;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.mq span::after{content:"✦";color:var(--amb);font-size:.6em}
+.mq em{font-style:normal;color:var(--amb)}
+@keyframes m{to{transform:translateX(-50%)}}
+/* programmes horizontal */
+.sec{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sh h2{font-size:clamp(38px,5vw,72px);margin-top:14px;max-width:700px}
+.sh p{color:var(--mut);max-width:380px}
+.hs{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:#333 transparent}
+.pc{flex:0 0 380px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.3s}
+.pc:hover{border-color:#4a4d57;transform:translateY(-6px)}
+.pc img{width:100%;height:260px;object-fit:cover;filter:grayscale(.3);transition:.4s}
+.pc:hover img{filter:none}
+.pc .b{padding:24px}
+.pc .n{font:700 14px Inter;color:var(--amb)}
+.pc h3{font-size:30px;margin:8px 0 10px}.pc p{color:var(--mut);font-size:15.5px}
+/* campaigns */
+.camp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 24px}
+.cc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:18px}
+.cc .t{padding:0 8px}
+.cc .tag{font-size:12.5px;font-weight:600;color:var(--amb);letter-spacing:.08em;text-transform:uppercase}
+.cc h3{font-size:24px;margin:8px 0 16px;line-height:1.15}
+.bar{height:8px;background:#2a2d35;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--amb),var(--amb2))}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin:10px 0 18px}
+.meta b{color:var(--tx)}
+.cc .btn{width:100%;justify-content:center}
+/* story split */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:30px;overflow:hidden}
+.story img{width:100%;height:100%;object-fit:cover;min-height:520px}
+.story .t{padding:60px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 100% 0%,rgba(255,176,0,.12),transparent 50%),var(--card)}
+.story blockquote{margin:22px 0;font:700 clamp(26px,2.8vw,38px)/1.2 "Bricolage Grotesque";letter-spacing:-.02em}
+.story blockquote em{font-style:normal;color:var(--amb)}
+.story p{color:var(--mut)}
+/* news list */
+.nl{border-top:1px solid var(--line)}
+.ni{display:grid;grid-template-columns:140px 1fr 160px;gap:30px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:.3s}
+.ni:hover{padding-left:12px}.ni:hover h3{color:var(--amb)}
+.ni small{color:var(--mut);font-size:14px}
+.ni h3{font-size:26px;font-weight:700;letter-spacing:-.02em;transition:.3s}
+.ni img{width:160px;height:100px;object-fit:cover;border-radius:12px}
+/* cta */
+.cta{text-align:center;padding:120px 0;background:radial-gradient(ellipse at 50% 100%,rgba(255,122,0,.25),transparent 60%)}
+.cta h2{font-size:clamp(46px,8vw,120px);margin-bottom:26px}
+.cta h2 em{font-style:normal;color:var(--amb)}
+.cta p{color:var(--mut);max-width:560px;margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:50px 0 30px;color:var(--mut);font-size:15px}
+.fg{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{color:var(--tx);margin-bottom:10px}
+footer nav{margin:0}
+@media (max-width:1000px){
+ nav,.hd>.btn{display:none}.burger{display:block}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:10px 24px 20px;border-bottom:1px solid var(--line)}
+ header.open nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .hrow,.story{grid-template-columns:1fr}.camp{grid-template-columns:1fr}
+ .story img{min-height:300px}.story .t{padding:34px 24px}
+ .ni{grid-template-columns:1fr;gap:6px}.ni img{display:none}
+ .pc{flex-basis:300px}.sec{padding:80px 0}
+ footer nav{display:flex;flex-direction:row;position:static;padding:0;border:0;background:none;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header data-header>
+ <div class="wrap hd">
+  <a class="logo" href="#"><span></span>rise</a>
+  <nav><a href="#work">Work</a><a href="#campaigns">Campaigns</a><a href="#news">News</a><a href="#contact">Contact</a><a href="../admin-standard.html">Admin demo</a></nav>
+  <a class="btn btn-a" href="#campaigns">Donate</a>
+  <button class="burger" data-menu aria-label="Menu"><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap">
+  <h2 class="big rv" aria-hidden="true">rise.</h2>
+  <div class="hrow">
+   <h1 class="rv">Young people, given a fair chance, <em>change everything.</em></h1>
+   <div class="rv"><p>Rise Foundation helps young people from low-income families finish school, learn skills and find work, in Delhi NCR and Haryana.</p>
+    <div class="ctas"><a class="btn btn-a" href="#campaigns">Fund a dream</a><a class="btn btn-o" href="#work">How we work</a></div></div>
+  </div>
+ </div>
+ <div class="mq" aria-hidden="true"><div>
+  <span><em>3,400+</em> young people trained</span><span><em>71%</em> placed in jobs</span><span><em>12</em> skill centres</span><span><em>₹1.6 Cr</em> scholarships given</span>
+  <span><em>3,400+</em> young people trained</span><span><em>71%</em> placed in jobs</span><span><em>12</em> skill centres</span><span><em>₹1.6 Cr</em> scholarships given</span>
+ </div></div>
+</section>
+<section class="sec" id="work">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">What we do</span><h2>From classroom to first salary.</h2></div><p>Four steps that take a young person from school to a steady job. Swipe to see each one.</p></div>
+  <div class="hs rv">
+   <article class="pc"><img src="../img/thar-school2.jpg" alt=""><div class="b"><span class="n">01 / School</span><h3>Finish school</h3><p>Scholarships, coaching and mentors so students complete class 12.</p></div></article>
+   <article class="pc"><img src="../img/youth.jpg" alt=""><div class="b"><span class="n">02 / Skills</span><h3>Learn a skill</h3><p>Computers, spoken English, retail, electrician and nursing assistant courses.</p></div></article>
+   <article class="pc"><img src="../img/girls-tea.jpg" alt=""><div class="b"><span class="n">03 / Confidence</span><h3>Find a voice</h3><p>Life skills, interview practice and a mentor for every student.</p></div></article>
+   <article class="pc"><img src="../img/edu.jpg" alt=""><div class="b"><span class="n">04 / Work</span><h3>Get the job</h3><p>Placement with 120 partner companies and support for the first six months.</p></div></article>
+  </div>
+ </div>
+</section>
+<section class="sec" id="campaigns" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">Live campaigns</span><h2>Back a cause today.</h2></div><p>Every campaign has a clear goal. You can see exactly how much is raised.</p></div>
+  <div class="camp">
+   <div class="cc rv"><img src="../img/thar-math.jpg" alt="" style="object-position:center 30%"><div class="t"><span class="tag">Scholarships</span><h3>Send 50 girls to college this year</h3><div class="bar"><i style="width:72%"></i></div><div class="meta"><span><b>₹3,60,000</b> raised</span><span>72% of ₹5L</span></div><button class="btn btn-a" data-toast="Demo: on your website this opens the UPI / payment page for this campaign.">Donate</button></div></div>
+   <div class="cc rv"><img src="../img/youth.jpg" alt=""><div class="t"><span class="tag">Skills</span><h3>20 laptops for our new skill centre</h3><div class="bar"><i style="width:45%"></i></div><div class="meta"><span><b>₹2,25,000</b> raised</span><span>45% of ₹5L</span></div><button class="btn btn-a" data-toast="Demo: on your website this opens the UPI / payment page for this campaign.">Donate</button></div></div>
+   <div class="cc rv"><img src="../img/school.jpg" alt=""><div class="t"><span class="tag">School</span><h3>Board exam coaching for 300 students</h3><div class="bar"><i style="width:88%"></i></div><div class="meta"><span><b>₹1,76,000</b> raised</span><span>88% of ₹2L</span></div><button class="btn btn-a" data-toast="Demo: on your website this opens the UPI / payment page for this campaign.">Donate</button></div></div>
+  </div>
+ </div>
+</section>
+<section class="sec" style="padding-top:0">
+ <div class="wrap"><div class="story rv">
+  <img src="../img/girl-smile.jpg" alt="">
+  <div class="t"><span class="lab">Why it matters</span><blockquote>“A scholarship is not charity. It is <em>a door that should never have been closed.</em>”</blockquote><p>Most of our students are the first in their family to finish school. With the right support at the right time, they go on to support their families and lift their whole community.</p></div>
+ </div></div>
+</section>
+<section class="sec" id="news" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">News</span><h2>Latest from Rise.</h2></div><a class="btn btn-o" href="#">All news</a></div>
+  <div class="nl">
+   <a class="ni rv" href="#"><small>02 Dec 2026</small><h3>186 students placed in our biggest job fair yet</h3><img src="../img/youth.jpg" alt=""></a>
+   <a class="ni rv" href="#"><small>18 Nov 2026</small><h3>New skill centre opens in Gurugram</h3><img src="../img/edu.jpg" alt=""></a>
+   <a class="ni rv" href="#"><small>05 Nov 2026</small><h3>Notice: scholarship applications open till 20 December</h3><img src="../img/thar-school2.jpg" alt=""></a>
+  </div>
+ </div>
+</section>
+<section class="cta" id="contact">
+ <div class="wrap rv"><h2>Rise <em>with</em> us.</h2><p>Mentor a student, offer an internship or support a campaign. Write to us and we will reply within a day.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-a" href="#campaigns">Donate now</a><a class="btn btn-o" href="#" data-toast="Demo: on your website this opens your contact form or WhatsApp.">Become a mentor</a></div></div>
+</section>
+</main>
+<footer>
+ <div class="wrap fg">
+  <div><a class="logo" href="#"><span></span>rise</a><p>Rise Foundation &middot; Section 8 company &middot; CIN XXXXXXXXXXXXXXXXXXXXX</p><p>Sector 18, Noida &middot; +91 98XXX XXXXX &middot; contact@example.org</p></div>
+  <nav style="display:flex;gap:22px"><a href="#work">Work</a><a href="#campaigns">Donate</a><a href="#news">News</a><a href="../admin-standard.html">Admin (demo)</a></nav>
+ </div>
+ <div class="wrap"><p class="photo-credit">&copy; 2026 Rise Foundation (demo). Demo website by Arvexa Filings. Name, numbers and text are samples. <a href="../credits.html">Photo credits</a></p></div>
+</footer>
+<div class="demo-ribbon"><a href="/catalogue/standard"><b>DEMO</b>Standard &middot; Design 5</a><a href="../admin-standard.html">Admin demo</a></div>
+<button class="wa" type="button" aria-label="WhatsApp" data-toast="Demo: on your website this button opens WhatsApp with your number."><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1.1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.1 1.3c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3z"/></svg></button>
+<script src="../common.js" defer></script>
+</body>
+</html>

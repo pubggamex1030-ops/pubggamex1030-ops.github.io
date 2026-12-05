@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>सेवा सदन ट्रस्ट - डेमो वेबसाइट | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Hind:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+:root{--nv:#14306b;--nd:#0b1d45;--gd:#d4a017;--gl:#f6e7b8;--ink:#17203a;--mut:#5a6480;--bg:#f7f8fc;--line:#e1e5f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Hind,system-ui,sans-serif;color:var(--ink);font-size:18.5px;line-height:1.7;background:#fff}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}p{margin:0}
+h1,h2,h3{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;margin:0;line-height:1.35}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:6px;font:700 17px Hind;transition:.25s;border:2px solid transparent;cursor:pointer}
+.btn-g{background:var(--gd);color:var(--nd)}.btn-g:hover{background:#e8b52a}
+.btn-n{background:var(--nv);color:#fff}.btn-n:hover{background:var(--nd)}
+.btn-wl{border-color:rgba(255,255,255,.7);color:#fff}.btn-wl:hover{background:#fff;color:var(--nv)}
+.tt{display:flex;align-items:center;gap:12px;color:var(--gd);font-weight:700;font-size:16px}
+.tt::before,.tt::after{content:"";height:2px;width:34px;background:currentColor}
+.c{text-align:center}.c .tt{justify-content:center}
+/* top + header */
+.top{background:var(--nd);color:#c9d3ee;font-size:14.5px}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;height:40px;align-items:center}
+.top b{color:var(--gd)}
+header{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 2px 0 var(--gd)}
+.hd{display:flex;align-items:center;height:88px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:54px;height:54px}
+.logo b{display:block;font-family:"Tiro Devanagari Hindi";font-size:25px;color:var(--nv);line-height:1.2}
+.logo small{font-size:13.5px;color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:4px;font-weight:600}
+nav a{padding:8px 14px;border-radius:6px}nav a:hover{background:var(--bg);color:var(--nv)}
+.burger{display:none;margin-left:auto;border:0;background:var(--bg);padding:10px;border-radius:8px;cursor:pointer}.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0}
+/* slider hero */
+.hero{position:relative;height:620px;color:#fff;overflow:hidden}
+.slides{position:absolute;inset:0}
+.slides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.slides figure.on{opacity:1}
+.slides img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s ease}
+.slides figure.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,69,.88),rgba(11,29,69,.5) 55%,rgba(11,29,69,.15))}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:680px}
+.hero .tt{color:var(--gl)}
+.hero h1{font-size:clamp(38px,5vw,64px);margin:16px 0 16px}
+.hero h1 span{color:var(--gd)}
+.hero p{font-size:20px;opacity:.92}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+/* quick boxes */
+.quick{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);margin-top:-70px;box-shadow:0 30px 60px -30px rgba(11,29,69,.5)}
+.q{padding:32px 30px;display:flex;gap:18px;align-items:flex-start;background:#fff;transition:.3s}
+.q:nth-child(2){background:var(--nv);color:#fff}.q:nth-child(3){background:var(--gd);color:var(--nd)}
+.q i{font-style:normal;font-size:34px;line-height:1}
+.q h3{font-size:24px;margin-bottom:4px}.q p{font-size:16px;opacity:.85}
+.q:hover{transform:translateY(-6px)}
+/* about */
+.sec{padding:100px 0}
+h2{font-size:clamp(32px,3.8vw,48px);color:var(--nv);margin:10px 0 18px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ab p{color:var(--mut);margin-bottom:14px}
+.frame{position:relative;padding:0 0 30px 30px}
+.frame::before{content:"";position:absolute;left:0;bottom:0;width:70%;height:80%;border:3px solid var(--gd)}
+.frame img{position:relative;width:100%;aspect-ratio:4/3.2;object-fit:cover}
+.msg{display:flex;gap:18px;align-items:center;background:var(--bg);border-left:4px solid var(--gd);padding:18px 20px;margin-top:24px}
+.msg .av{width:62px;height:62px;border-radius:50%;background:var(--nv);color:var(--gd);display:grid;place-items:center;font:400 22px "Tiro Devanagari Hindi";flex:none}
+.msg p{margin:0;font-style:italic;color:var(--ink)}.msg b{display:block;font-style:normal;font-size:15px;color:var(--mut);margin-top:4px}
+/* counters */
+.cnt{background:var(--nd) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 0l4 16 16 4-16 4-4 16-4-16L0 20l16-4z' fill='%23ffffff' fill-opacity='.04'/%3E%3C/svg%3E");color:#fff;padding:70px 0}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.cg div+div{border-left:1px solid rgba(212,160,23,.35)}
+.cg b{display:block;font:700 48px Hind;color:var(--gd);line-height:1.1}
+.cg span{opacity:.85}
+/* programmes */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.p{background:#fff;border:1px solid var(--line);transition:.3s}
+.p:hover{box-shadow:0 26px 50px -30px rgba(11,29,69,.5);transform:translateY(-6px)}
+.p .im{position:relative;overflow:hidden}
+.p img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.p .im span{position:absolute;left:0;bottom:0;background:var(--gd);color:var(--nd);font-weight:700;font-size:14px;padding:6px 14px}
+.p .b{padding:22px 24px 26px}.p h3{font-size:23px;color:var(--nv);margin-bottom:6px}.p p{color:var(--mut);font-size:16.5px}
+/* notice + news */
+.bg{background:var(--bg)}
+.nn{display:grid;grid-template-columns:1fr 380px;gap:30px}
+.news{display:grid;gap:18px}
+.nw{display:grid;grid-template-columns:200px 1fr;gap:20px;background:#fff;border:1px solid var(--line);padding:14px;align-items:center}
+.nw img{width:200px;height:140px;object-fit:cover}
+.nw small{color:var(--gd);font-weight:700}.nw h3{font-size:21px;color:var(--nv);margin:2px 0 4px}.nw p{font-size:16px;color:var(--mut)}
+.nb{background:#fff;border:1px solid var(--line);border-top:4px solid var(--nv)}
+.nb h3{background:var(--nv);color:#fff;padding:14px 20px;font-size:21px}
+.nbl{height:380px;overflow:hidden;padding:0 20px}
+.nbl ul{list-style:none;margin:0;padding:0;animation:up 20s linear infinite}
+.nbl:hover ul{animation-play-state:paused}
+@keyframes up{to{transform:translateY(-50%)}}
+.nbl li{padding:14px 0;border-bottom:1px dashed var(--line);font-size:16.5px}
+.nbl li small{display:block;color:var(--gd);font-weight:700;font-size:14px}
+.nbl li::before{content:"✦ ";color:var(--gd)}
+/* donate */
+.dn{display:grid;grid-template-columns:1.2fr 1fr;border:2px solid var(--gd)}
+.dn .l{padding:46px}
+.dn .r{background:var(--nv);color:#fff;padding:46px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.amt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.amt button{border:2px solid var(--line);background:#fff;padding:14px;text-align:left;cursor:pointer;font:inherit;border-radius:6px}
+.amt button b{display:block;font-size:24px;color:var(--nv)}.amt button span{font-size:14.5px;color:var(--mut)}
+.amt button.on{border-color:var(--gd);background:#fffaf0}
+.qr{width:190px;height:190px;background:#fff;padding:12px;margin:16px 0;border:4px solid var(--gd)}
+.r small{opacity:.8;font-size:14.5px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal img{width:100%;height:230px;object-fit:cover;filter:saturate(.9);transition:.3s}
+.gal img:hover{filter:none;transform:scale(1.02)}
+.gal img:first-child{grid-column:span 2;grid-row:span 2;height:470px}
+footer{background:var(--nd);color:#b8c3e0;padding:70px 0 26px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .logo b{color:#fff}footer .logo small{color:#9aa6c6}
+footer h4{color:var(--gd);font-size:19px;margin:0 0 12px;font-family:"Tiro Devanagari Hindi";font-weight:400}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:16.5px}
+.fb{padding-top:20px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1000px){
+ nav{display:none}.burger{display:block}.top .wrap span:last-child{display:none}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:88px;left:0;right:0;background:#fff;padding:10px 22px 20px;box-shadow:0 20px 30px -12px rgba(0,0,0,.15)}
+ .quick,.ab,.pg,.nn,.dn{grid-template-columns:1fr}.quick{margin-top:-40px}
+ .cg{grid-template-columns:1fr 1fr;gap:26px 0}.cg div:nth-child(3){border-left:0}
+ .gal{grid-template-columns:1fr 1fr}.gal img,.gal img:first-child{height:170px;grid-row:auto}
+ .fg{grid-template-columns:1fr 1fr}.sec{padding:70px 0}.dn .l,.dn .r{padding:30px 22px}
+ .hero{height:560px}
+}
+@media (max-width:560px){.nw{grid-template-columns:1fr}.nw img{width:100%}.fg,.amt{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>☎ +91 98XXX XXXXX &nbsp;|&nbsp; ✉ contact@example.org</span><span><b>12A एवं 80G</b> पंजीकृत · NGO दर्पण · पंजीकरण सं. XXXX/2005</span></div></div>
+<header data-header>
+ <div class="wrap hd">
+  <a class="logo" href="#"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#14306b"/><circle cx="27" cy="27" r="21" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M27 13l3.5 8.4 9 .7-6.9 5.8 2.2 8.8L27 31.9l-7.8 4.8 2.2-8.8-6.9-5.8 9-.7z" fill="#d4a017"/></svg><span><b>सेवा सदन ट्रस्ट</b><small>बीकानेर, राजस्थान · 2005 से</small></span></a>
+  <nav><a href="#parichay">परिचय</a><a href="#karya">कार्यक्रम</a><a href="#suchna">सूचना</a><a href="#gallery">गैलरी</a><a href="#sampark">संपर्क</a><a href="../admin-standard.html">एडमिन डेमो</a><a class="btn btn-g" href="#daan" style="margin-left:8px;padding:9px 20px">दान करें</a></nav>
+  <button class="burger" data-menu aria-label="मेन्यू"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="slides" data-slides>
+  <figure class="on"><img src="../img/raj-women.jpg" alt=""></figure>
+  <figure><img src="../img/thar-school2.jpg" alt=""></figure>
+  <figure><img src="../img/health-camp.jpg" alt=""></figure>
+ </div>
+ <div class="wrap in rv">
+  <span class="tt">सेवा परमो धर्मः</span>
+  <h1>बीस वर्षों से <span>मरुधरा</span> के हर ज़रूरतमंद के साथ</h1>
+  <p>शिक्षा, स्वास्थ्य, बुज़ुर्गों की देखभाल और आपदा राहत, थार के गाँवों में, गाँव वालों के साथ।</p>
+  <div class="ctas"><a class="btn btn-g" href="#daan">दान करें</a><a class="btn btn-wl" href="#karya">हमारे कार्यक्रम</a></div>
+ </div>
+</section>
+<div class="wrap"><div class="quick rv">
+ <a class="q" href="#suchna"><i>📢</i><div><h3>सूचना पट्ट</h3><p>नए शिविर, बैठकें और घोषणाएँ</p></div></a>
+ <a class="q" href="#daan"><i>🙏</i><div><h3>दान करें</h3><p>UPI या बैंक से, 80G रसीद के साथ</p></div></a>
+ <a class="q" href="#sampark"><i>🤝</i><div><h3>स्वयंसेवक बनें</h3><p>अपना समय और हुनर दें</p></div></a>
+</div></div>
+<section class="sec" id="parichay">
+ <div class="wrap ab">
+  <div class="frame rv"><img src="../img/chari.jpg" alt="" style="object-position:center 25%"></div>
+  <div class="rv"><span class="tt">हमारे बारे में</span><h2>सेवा ही हमारी पहचान है</h2>
+   <p>सेवा सदन ट्रस्ट की स्थापना 2005 में बीकानेर के कुछ शिक्षकों और व्यापारियों ने की। उद्देश्य था कि थार के दूर-दराज़ गाँवों तक शिक्षा और इलाज पहुँचे।</p>
+   <p>आज ट्रस्ट 80 गाँवों में स्कूल सहायता, स्वास्थ्य शिविर, वृद्धजन सेवा और सूखे-बाढ़ में राहत का काम करता है।</p>
+   <div class="msg"><span class="av">ओप</span><p>“हमारा प्रयास है कि कोई भी परिवार इलाज या पढ़ाई के बिना न रहे।”<b>- ओमप्रकाश पुरोहित, अध्यक्ष</b></p></div></div>
+ </div>
+</section>
+<section class="cnt"><div class="wrap cg">
+ <div class="rv"><b data-count="80">80</b><span>गाँवों में काम</span></div>
+ <div class="rv"><b data-count="25000" data-suf="+">25,000+</b><span>मरीज़ों का इलाज</span></div>
+ <div class="rv"><b data-count="1800" data-suf="+">1,800+</b><span>बच्चों को सहायता</span></div>
+ <div class="rv"><b data-count="20">20</b><span>वर्षों की सेवा</span></div>
+</div></section>
+<section class="sec" id="karya">
+ <div class="wrap">
+  <div class="c rv"><span class="tt">हमारे कार्यक्रम</span><h2>जहाँ ज़रूरत, वहाँ सेवा</h2></div>
+  <div class="pg" style="margin-top:40px">
+   <article class="p rv"><div class="im"><img src="../img/thar-school.jpg" alt=""><span>शिक्षा</span></div><div class="b"><h3>विद्यालय सहायता</h3><p>किताबें, वर्दी, फ़ीस और शाम की कोचिंग।</p></div></article>
+   <article class="p rv"><div class="im"><img src="../img/health-camp.jpg" alt=""><span>स्वास्थ्य</span></div><div class="b"><h3>स्वास्थ्य शिविर</h3><p>हर महीने मुफ़्त जाँच, दवाइयाँ और ऑपरेशन सहायता।</p></div></article>
+   <article class="p rv"><div class="im"><img src="../img/raj-women.jpg" alt=""><span>राहत</span></div><div class="b"><h3>आपदा राहत</h3><p>सूखे, बाढ़ और सर्दी में राशन, पानी और कंबल।</p></div></article>
+  </div>
+ </div>
+</section>
+<section class="sec bg" id="suchna">
+ <div class="wrap">
+  <span class="tt rv">ताज़ा जानकारी</span><h2 class="rv">समाचार एवं सूचनाएँ</h2>
+  <div class="nn" style="margin-top:30px">
+   <div class="news">
+    <a class="nw rv" href="#"><img src="../img/health.jpg" alt=""><div><small>28 नवंबर 2026</small><h3>नोखा में विशाल नेत्र शिविर</h3><p>450 मरीज़ों की जाँच, 60 का मुफ़्त मोतियाबिंद ऑपरेशन।</p></div></a>
+    <a class="nw rv" href="#"><img src="../img/thar-math.jpg" alt="" style="object-position:center 30%"><div><small>14 नवंबर 2026</small><h3>बाल दिवस पर 300 बच्चों को किताबें</h3><p>12 सरकारी स्कूलों में पुस्तक और स्टेशनरी वितरण।</p></div></a>
+    <a class="nw rv" href="#"><img src="../img/women.jpg" alt=""><div><small>02 नवंबर 2026</small><h3>दीपावली पर वृद्धजन सम्मान</h3><p>वृद्धाश्रम के 80 बुज़ुर्गों के साथ दीपोत्सव।</p></div></a>
+   </div>
+   <aside class="nb rv"><h3>📌 सूचना पट्ट</h3><div class="nbl"><ul>
+    <li><small>14 दिसंबर</small>लूणकरणसर में मुफ़्त स्वास्थ्य शिविर, सुबह 9 बजे</li>
+    <li><small>10 दिसंबर</small>सर्दी कंबल वितरण हेतु पंजीकरण शुरू</li>
+    <li><small>05 दिसंबर</small>ट्रस्ट की वार्षिक आम सभा, मुख्य कार्यालय</li>
+    <li><small>01 दिसंबर</small>छात्रवृत्ति आवेदन की अंतिम तिथि 20 दिसंबर</li>
+    <li><small>14 दिसंबर</small>लूणकरणसर में मुफ़्त स्वास्थ्य शिविर, सुबह 9 बजे</li>
+    <li><small>10 दिसंबर</small>सर्दी कंबल वितरण हेतु पंजीकरण शुरू</li>
+    <li><small>05 दिसंबर</small>ट्रस्ट की वार्षिक आम सभा, मुख्य कार्यालय</li>
+    <li><small>01 दिसंबर</small>छात्रवृत्ति आवेदन की अंतिम तिथि 20 दिसंबर</li>
+   </ul></div></aside>
+  </div>
+ </div>
+</section>
+<section class="sec" id="daan">
+ <div class="wrap"><div class="dn rv">
+  <div class="l"><span class="tt">दान करें</span><h2>आपका दान, किसी की मुस्कान</h2><p style="color:var(--mut)">हर दान पर आयकर की धारा 80G के तहत रसीद दी जाती है।</p>
+   <div class="amt" data-amounts="#dg">
+    <button type="button" data-a="501"><b>₹501</b><span>एक बच्चे की किताबें</span></button>
+    <button type="button" class="on" data-a="1100"><b>₹1,100</b><span>एक मरीज़ की दवाइयाँ</span></button>
+    <button type="button" data-a="2100"><b>₹2,100</b><span>एक परिवार का राशन</span></button>
+    <button type="button" data-a="5100"><b>₹5,100</b><span>एक मोतियाबिंद ऑपरेशन</span></button>
+   </div>
+   <button class="btn btn-n" type="button" id="dg" data-label="{a} दान करें" data-toast="डेमो: आपकी वेबसाइट पर यहाँ से UPI / पेमेंट पेज खुलेगा और रसीद अपने आप जाएगी।">₹1,100 दान करें</button></div>
+  <div class="r"><h3 style="font-size:26px">UPI से स्कैन करें</h3>
+   <svg class="qr" viewBox="0 0 29 29"><rect width="29" height="29" fill="#fff"/><g fill="#0b1d45"><path d="M2 2h7v7H2zM20 2h7v7h-7zM2 20h7v7H2z"/><path fill="#fff" d="M3 3h5v5H3zM21 3h5v5h-5zM3 21h5v5H3z"/><path d="M4 4h3v3H4zM22 4h3v3h-3zM4 22h3v3H4zM11 2h2v3h-2zM14 2h3v2h-3zM12 6h2v3h-2zM16 6h3v2h-3zM11 11h3v2h-3zM15 10h2v4h-2zM19 11h3v2h-3zM24 11h3v2h-3zM2 12h4v2H2zM7 11h2v3H7zM12 15h2v2h-2zM16 16h4v2h-4zM22 15h2v3h-2zM25 16h2v3h-2zM3 16h3v2H3zM11 19h3v2h-3zM15 20h2v3h-2zM19 20h3v2h-3zM11 23h2v4h-2zM14 24h4v2h-4zM20 24h3v3h-3zM24 22h3v2h-3z"/></g></svg>
+   <p>UPI आईडी: <b style="color:var(--gd)">yourngo@upi</b></p><small>(डेमो QR - यहाँ आपका QR लगेगा)<br>बैंक: XXXX XXXX XXXX · IFSC XXXX0000000</small></div>
+ </div></div>
+</section>
+<section class="sec" id="gallery" style="padding-top:0">
+ <div class="wrap"><div class="c rv"><span class="tt">गैलरी</span><h2>सेवा की झलकियाँ</h2></div>
+  <div class="gal rv" style="margin-top:36px"><img src="../img/raj-women.jpg" alt=""><img src="../img/thar-school2.jpg" alt=""><img src="../img/health-camp.jpg" alt=""><img src="../img/chari.jpg" alt=""><img src="../img/girls-tea.jpg" alt=""></div>
+ </div>
+</section>
+</main>
+<footer id="sampark">
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#d4a017"/><path d="M27 13l3.5 8.4 9 .7-6.9 5.8 2.2 8.8L27 31.9l-7.8 4.8 2.2-8.8-6.9-5.8 9-.7z" fill="#0b1d45"/></svg><span><b>सेवा सदन ट्रस्ट</b><small>पंजीकृत सार्वजनिक धर्मार्थ ट्रस्ट</small></span></a></div>
+   <div><h4>जानिए</h4><ul><li><a href="#parichay">परिचय</a></li><li><a href="#karya">कार्यक्रम</a></li><li><a href="#suchna">समाचार</a></li><li><a href="#gallery">गैलरी</a></li></ul></div>
+   <div><h4>सहयोग</h4><ul><li><a href="#daan">दान करें</a></li><li><a href="#">स्वयंसेवक</a></li><li><a href="#">CSR साझेदारी</a></li><li><a href="../admin-standard.html">एडमिन पैनल (डेमो)</a></li></ul></div>
+   <div><h4>संपर्क</h4><ul><li>सेवा सदन भवन, स्टेशन रोड, बीकानेर</li><li>+91 98XXX XXXXX</li><li>contact@example.org</li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 सेवा सदन ट्रस्ट (डेमो)। सर्वाधिकार सुरक्षित।</span><span class="photo-credit" style="margin:0">डेमो वेबसाइट: Arvexa Filings। नाम, नंबर और आँकड़े सिर्फ़ नमूने हैं। <a href="../credits.html">Photo credits</a></span></div>
+ </div>
+</footer>
+<div class="demo-ribbon"><a href="/catalogue/standard"><b>DEMO</b>Standard &middot; Design 4</a><a href="../admin-standard.html">Admin demo</a></div>
+<button class="wa" type="button" aria-label="WhatsApp" data-toast="डेमो: आपकी वेबसाइट पर यह बटन आपके नंबर पर WhatsApp खोलेगा।"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1.1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.1 1.3c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3z"/></svg></button>
+<script src="../common.js" defer></script>
+</body>
+</html>

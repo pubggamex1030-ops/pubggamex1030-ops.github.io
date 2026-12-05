@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin panel demo | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--p:#4f46e5;--side:#111827;--bg:#f3f4f8;--line:#e5e7ef;--ink:#111827;--mut:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px}
+a{color:inherit;text-decoration:none}
+.note{background:#fff7d6;color:#6b5100;border-bottom:1px solid #f1df95;padding:10px 16px;text-align:center;font-size:14px}
+.note a{text-decoration:underline;font-weight:600}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 41px)}
+aside{background:var(--side);color:#cbd2e1;padding:18px 12px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;border-bottom:1px solid #263041;margin-bottom:12px;color:#fff;font-weight:700}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--p);display:grid;place-items:center;font-style:normal}
+aside button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:none;color:inherit;font:500 14px Inter;border-radius:10px;cursor:pointer;text-align:left}
+aside button:hover{background:#1c2433;color:#fff}
+aside button.on{background:var(--p);color:#fff}
+aside small{display:block;padding:14px 12px 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7690}
+main{padding:24px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+.top h1{font-size:22px;margin:0}
+.top .u{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 14px 5px 5px;font-weight:600}
+.top .u span{width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card small{color:var(--mut);font-weight:500}
+.card b{display:block;font-size:26px;margin:6px 0 2px}
+.card em{font-style:normal;font-size:12.5px;color:#059669;font-weight:600}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel h2{font-size:15px;margin:0;padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel h2 button{font:600 13px Inter;background:var(--p);color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 18px;border-bottom:1px solid #f0f1f6}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;background:#fafbfd}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.ok{background:#e7f8ef;color:#047857}.wait{background:#fff4e0;color:#b45309}.new{background:#eef0ff;color:#4338ca}
+.act{display:flex;gap:6px}.act button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font:600 12px Inter;cursor:pointer}
+.chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding:18px}
+.chart div{flex:1;background:linear-gradient(var(--p),#818cf8);border-radius:8px 8px 3px 3px;position:relative}
+.chart div span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--mut)}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:16px}
+.feat h2{font-size:15px;margin:0 0 12px}
+.feat ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.feat li::before{content:"✓ ";color:#059669;font-weight:700}
+.idc{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #f0f1f6}
+.idc i{width:40px;height:40px;border-radius:50%;background:#eef0ff;color:var(--p);display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.idc div{flex:1}.idc small{color:var(--mut)}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.feat ul{grid-template-columns:1fr}main{padding:18px}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="note">This is a <b>demo</b> of the admin panel you get with the website. On your real site you log in with a password and every change shows on the website instantly. <a href="javascript:history.back()">&larr; Back to the demo website</a></div>
+<div class="app">
+ <aside id="side"></aside>
+ <main>
+  <div class="top"><h1 id="ttl">Dashboard</h1><div class="u"><span>A</span>Admin</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="grid">
+   <div class="panel"><h2><span id="tblh"></span><button type="button" data-toast="Demo: here you add a new entry with a simple form.">+ Add new</button></h2><table id="tbl"></table></div>
+   <div class="panel" id="side2"></div>
+  </div>
+  <div class="feat"><h2 id="fh"></h2><ul id="fl"></ul></div>
+ </main>
+</div>
+<div class="demo-ribbon"><a href="javascript:history.back()"><b>DEMO</b>Admin panel</a><a href="/catalogue/">Catalogue</a></div>
+<script>
+(function(){
+var pre=/premium/.test(location.pathname);
+var D=pre?{
+ menu:[["Overview",["Dashboard"]],["Members",["All members","Pending approvals","Membership levels & fees","ID cards","Certificates & letters","Leadership / posts"]],["Website",["Home slider","News & events","Notice board","Gallery","Pages"]],["Money",["Fees received","Donations","Receipts (80G)"]],["Settings",["Organisation details","Users & roles"]]],
+ cards:[["Total members","1,248","+38 this month"],["Pending approvals","36","needs action"],["Fees received","₹1,92,000","+₹24,500 this month"],["ID cards issued","1,212","auto-generated"]],
+ th:["Member ID","Name","Level / post","Status","Action"],
+ rows:[["NST-2026-0312","Rahul Kumar","District Member, Jaipur","ok","Approved"],["NST-2026-0311","Meena Saini","Life Member","wait","Pending"],["NST-2026-0310","Vikas Jain","Block Coordinator, Tonk","ok","Approved"],["NST-2026-0309","Pooja Yadav","General Member","wait","Pending"],["NST-2026-0308","Arjun Singh","State Youth Head","ok","Approved"]],
+ tblh:"Latest member applications",
+ side:'<h2>Recently issued ID cards</h2><div class="idc"><i>RK</i><div><b>Rahul Kumar</b><br><small>District Member · NST-2026-0312</small></div><span class="pill ok">PDF</span></div><div class="idc"><i>VJ</i><div><b>Vikas Jain</b><br><small>Block Coordinator · NST-2026-0310</small></div><span class="pill ok">PDF</span></div><div class="idc"><i>AS</i><div><b>Arjun Singh</b><br><small>State Youth Head · NST-2026-0308</small></div><span class="pill ok">PDF</span></div>',
+ fh:"What you can do yourself (Premium)",
+ feats:["Approve or reject new members in one click","Members pay fees online, receipt is automatic","ID card, joining letter and certificate are made automatically","Set membership levels, posts, areas and fees","Public verify page: anyone can check a member ID","Search, filter and download the member list in Excel","Plus everything in the Standard admin panel","Separate logins for office staff (roles)"]
+}:{
+ menu:[["Overview",["Dashboard"]],["Website",["Home slider","News & events","Notice board","Gallery","Programmes","Team","Pages"]],["Supporters",["Donations","Messages","Volunteers"]],["Settings",["Organisation details","Social links"]]],
+ cards:[["News posts","24","2 this week"],["Gallery photos","168","+12 this month"],["New messages","12","from contact form"],["Donations (month)","₹48,500","+18% vs last month"]],
+ th:["Date","Name","Message","Status","Action"],
+ rows:[["05 Dec","Rahul K.","I want to volunteer on weekends","new","New"],["04 Dec","Meena S.","Can I donate old books?","ok","Replied"],["03 Dec","Vikas J.","Health camp in our village?","new","New"],["02 Dec","Anita R.","CSR partnership enquiry","ok","Replied"],["01 Dec","Suresh P.","Donation receipt needed","wait","Pending"]],
+ tblh:"Messages from your website",
+ side:'<h2>Donations, last 6 months</h2><div class="chart"><div style="height:45%"><span>Jul</span></div><div style="height:60%"><span>Aug</span></div><div style="height:52%"><span>Sep</span></div><div style="height:70%"><span>Oct</span></div><div style="height:82%"><span>Nov</span></div><div style="height:96%"><span>Dec</span></div></div><div style="height:26px"></div>',
+ fh:"What you can do yourself (Standard)",
+ feats:["Change home page photos and headline","Post news, events and notices","Upload photos to the gallery","Add or edit programmes and team members","Read messages from the contact form","See donations and send receipts","Update phone, address and social links","No coding needed: simple forms only"]
+};
+var s='<div class="brand"><i>N</i>Your NGO</div>';
+D.menu.forEach(function(g,gi){s+='<small>'+g[0]+'</small>';g[1].forEach(function(m,mi){s+='<button type="button"'+(gi===0&&mi===0?' class="on"':'')+' data-toast="Demo: this opens the '+m+' screen on your real admin panel.">'+m+'</button>'})});
+document.getElementById('side').innerHTML=s;
+document.getElementById('cards').innerHTML=D.cards.map(function(c){return '<div class="card"><small>'+c[0]+'</small><b>'+c[1]+'</b><em>'+c[2]+'</em></div>'}).join('');
+document.getElementById('tblh').textContent=D.tblh;
+document.getElementById('tbl').innerHTML='<tr>'+D.th.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+D.rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="pill '+r[3]+'">'+r[4]+'</span></td><td class="act"><button type="button" data-toast="Demo action">View</button>'+(pre&&r[3]==='wait'?'<button type="button" data-toast="Demo: member approved, ID card generated.">Approve</button>':'')+'</td></tr>'}).join('');
+document.getElementById('side2').innerHTML=D.side;
+document.getElementById('fh').textContent=D.fh;
+document.getElementById('fl').innerHTML=D.feats.map(function(f){return '<li>'+f+'</li>'}).join('');
+})();
+</script>
+<script src="common.js" defer></script>
+</body>
+</html>

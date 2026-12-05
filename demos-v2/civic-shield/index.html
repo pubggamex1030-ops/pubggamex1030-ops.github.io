@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Civic Shield Foundation - Demo NGO website | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+:root{--n:#13294b;--nd:#0a1830;--r:#e63946;--sky:#e9eef6;--ink:#111b2d;--mut:#5b6779;--line:#dde3ec}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.65;background:#fff}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}p{margin:0}
+h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;margin:0;line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;font:700 15px "Public Sans";letter-spacing:.04em;text-transform:uppercase;border-radius:4px;transition:.2s;border:2px solid transparent;cursor:pointer}
+.btn-r{background:var(--r);color:#fff}.btn-r:hover{background:#c1121f}
+.btn-n{background:var(--n);color:#fff}.btn-n:hover{background:var(--nd)}
+.btn-o{border-color:var(--n);color:var(--n)}.btn-o:hover{background:var(--n);color:#fff}
+.lab{font:600 14px Oswald;letter-spacing:.14em;text-transform:uppercase;color:var(--r);display:flex;align-items:center;gap:10px}
+.lab::before{content:"";width:30px;height:3px;background:var(--r)}
+.top{background:var(--nd);color:#b9c5da;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;height:40px;align-items:center;gap:20px}
+.top b{color:#fff}
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;height:84px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:46px;height:52px}
+.logo b{font:700 22px Oswald;text-transform:uppercase;color:var(--n);display:block;line-height:1;letter-spacing:.02em}
+.logo small{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:24px;font-weight:600;font-size:15px}
+nav a:hover{color:var(--r)}
+.hd .btn{padding:11px 18px;font-size:14px}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer}.burger span{display:block;width:26px;height:3px;background:var(--n);margin:5px 0}
+/* hero */
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:0;bottom:0;width:55%;background:var(--n);transform:skewX(-10deg)}
+.hg{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:80px 22px 90px}
+.hero h1{font-size:clamp(42px,5.6vw,78px);color:var(--n);margin:14px 0 20px}
+.hero h1 span{color:var(--r)}
+.hero .lead{font-size:19px;color:#3a465a;max-width:540px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stack{display:grid;gap:16px;position:relative}
+.ph{position:relative;border-radius:6px;overflow:hidden;height:300px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.vcard{background:#fff;border-radius:6px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border-left:5px solid var(--r)}
+.vcard h3{font-size:20px;color:var(--n);margin-bottom:10px}
+.vcard form{display:flex;gap:8px}
+.vcard input{flex:1;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:4px;min-width:0}
+.vcard input:focus{outline:none;border-color:var(--n)}
+.help{display:flex;align-items:center;gap:14px;background:var(--r);color:#fff;border-radius:6px;padding:16px 20px}
+.help i{font-style:normal;font-size:30px}
+.help b{display:block;font:700 24px Oswald;letter-spacing:.04em}
+.help small{opacity:.9;font-size:13.5px}
+/* strip */
+.strip{background:var(--n);color:#fff}
+.sg{display:grid;grid-template-columns:repeat(4,1fr)}
+.sg div{padding:30px 24px;border-right:1px solid rgba(255,255,255,.12)}
+.sg div:last-child{border:0}
+.sg b{display:block;font:700 44px Oswald;line-height:1}.sg span{color:#b9c5da;font-size:15px}
+/* wings */
+.sec{padding:100px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,4.2vw,56px);color:var(--n);margin-top:12px;max-width:640px}
+.sh p{max-width:420px;color:var(--mut)}
+.wings{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.wing{padding:30px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.25s;position:relative}
+.wing:hover{background:var(--n);color:#fff}
+.wing:hover p{color:#c8d2e3}
+.wing i{font-style:normal;font-size:32px}
+.wing h3{font-size:22px;margin:16px 0 8px}
+.wing p{color:var(--mut);font-size:15px}
+.wing .n{position:absolute;right:20px;top:20px;font:600 13px Oswald;color:var(--r)}
+/* how */
+.how{background:var(--sky)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;padding:28px 24px;border-radius:6px;position:relative;border-top:4px solid var(--n)}
+.step::before{counter-increment:s;content:"0" counter(s);font:700 48px Oswald;color:var(--sky);position:absolute;right:18px;top:8px}
+.step h3{font-size:21px;color:var(--n);margin-bottom:8px;position:relative}
+.step p{color:var(--mut);font-size:15.5px;position:relative}
+.memb{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:50px;background:var(--n);color:#fff;border-radius:8px;padding:40px;background-image:linear-gradient(135deg,rgba(230,57,70,.25),transparent 50%)}
+.memb h3{font-size:32px}
+.memb p{color:#c8d2e3;margin:10px 0 20px}
+.lvls{display:grid;gap:10px}
+.lvls div{display:flex;justify-content:space-between;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:12px 16px;border-radius:4px}
+.lvls b{color:#ffb4ba}
+/* states */
+.states{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.state{border:1px solid var(--line);border-radius:6px;padding:16px;transition:.2s}
+.state:hover{border-color:var(--r);transform:translateY(-3px)}
+.state b{display:block;font:600 17px Oswald;text-transform:uppercase;color:var(--n)}
+.state span{font-size:14px;color:var(--mut)}
+.state em{font-style:normal;display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#11643b;background:#e7f7ee;padding:2px 8px;border-radius:20px}
+/* leadership + news */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ld{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pp{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:14px}
+.pp i{width:56px;height:56px;border-radius:50%;background:var(--n);color:#fff;display:grid;place-items:center;font:600 20px Oswald;font-style:normal;flex:none}
+.pp b{display:block;font-size:16px}.pp small{color:var(--r);font-weight:600}
+.nws{display:grid;gap:14px}
+.nw{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.nw img{width:140px;height:96px;object-fit:cover;border-radius:4px}
+.nw small{color:var(--r);font-weight:700;font-size:13px}.nw h4{margin:2px 0 0;font-size:17px;line-height:1.35}
+.disc{font-size:14px;color:var(--mut);background:var(--sky);padding:14px 18px;border-left:4px solid var(--n);margin-top:40px}
+footer{background:var(--nd);color:#b9c5da;padding:70px 0 26px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .logo b{color:#fff}footer .logo small{color:#8d9bb4}
+footer h4{font:600 16px Oswald;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:15.5px}
+.fb{padding-top:20px;font-size:13.5px}
+@media (max-width:1000px){
+ nav,.hd>.btn{display:none}.burger{display:block}.top .wrap span:last-child{display:none}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:84px;left:0;right:0;background:#fff;padding:10px 22px 20px;box-shadow:0 20px 30px -12px rgba(0,0,0,.15)}
+ header.open nav a{padding:11px 0;border-bottom:1px solid var(--line)}
+ .hero::before{display:none}.hg,.memb,.two{grid-template-columns:1fr}
+ .sg,.wings,.steps{grid-template-columns:1fr 1fr}.states{grid-template-columns:repeat(3,1fr)}
+ .sg div:nth-child(2){border:0}.fg{grid-template-columns:1fr 1fr}.sec{padding:70px 0}.memb{padding:28px 22px}
+}
+@media (max-width:560px){.wings,.steps,.ld,.fg{grid-template-columns:1fr}.states{grid-template-columns:1fr 1fr}.nw{grid-template-columns:100px 1fr}.nw img{width:100px;height:70px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Helpline: <b>+91 98XXX XXXXX</b> (10 am to 6 pm) &middot; contact@example.org</span><span>Registered trust &middot; Reg. No. XXXX/2015 &middot; 12A &amp; 80G</span></div></div>
+<header data-header>
+ <div class="wrap hd">
+  <a class="logo" href="#"><svg viewBox="0 0 46 52"><path d="M23 2l19 7v15c0 13-8 22-19 26C12 46 4 37 4 24V9z" fill="#13294b"/><path d="M23 9l12 4.5v10c0 8.5-5 14.5-12 17-7-2.5-12-8.5-12-17v-10z" fill="none" stroke="#e63946" stroke-width="2.5"/><path d="M17 26l4.5 4.5L30 21" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Civic Shield</b><small>Foundation for citizens' rights</small></span></a>
+  <nav><a href="#about">About</a><a href="#wings">Our wings</a><a href="#join">Membership</a><a href="#chapters">State chapters</a><a href="#news">News</a><a href="../admin-premium.html">Admin demo</a></nav>
+  <a class="btn btn-r" href="../member-portal.html?o=cs">Become a member</a>
+  <button class="burger" data-menu aria-label="Menu"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="hero" id="about">
+ <div class="wrap hg">
+  <div class="rv"><span class="lab">Awareness &middot; Rights &middot; Help</span>
+   <h1>Every citizen should know their <span>rights</span>, and use them.</h1>
+   <p class="lead">We run RTI help desks, legal awareness camps, consumer rights clinics and anti-corruption awareness drives through 14,000 trained members across 12 states.</p>
+   <div class="ctas"><a class="btn btn-r" href="../member-portal.html?o=cs">Join as a member</a><a class="btn btn-o" href="#wings">See our wings</a></div></div>
+  <div class="stack rv">
+   <div class="ph"><img src="../img/raj-women.jpg" alt=""></div>
+   <div class="vcard"><h3>Verify a member</h3><form data-demo="✔ Verified: Rahul Kumar, District Coordinator, Jaipur (demo). On your site this checks the real member list."><input placeholder="Member ID, e.g. CSF-DL-04512" required><button class="btn btn-n" type="submit">Check</button></form><div class="form-ok"></div></div>
+   <div class="help"><i>☎</i><div><b>+91 98XXX XXXXX</b><small>Free help desk for RTI, consumer and legal awareness</small></div></div>
+  </div>
+ </div>
+</section>
+<section class="strip"><div class="wrap sg">
+ <div class="rv"><b data-count="14000" data-suf="+">14,000+</b><span>trained members</span></div>
+ <div class="rv"><b data-count="12">12</b><span>state chapters</span></div>
+ <div class="rv"><b data-count="9200" data-suf="+">9,200+</b><span>RTI applications guided</span></div>
+ <div class="rv"><b data-count="640">640</b><span>awareness camps</span></div>
+</div></section>
+<section class="sec" id="wings">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">Our wings</span><h2>Eight wings, one mission</h2></div><p>Every member joins one wing based on their interest and skills. Each wing has its own coordinators at state and district level.</p></div>
+  <div class="wings rv">
+   <div class="wing"><span class="n">01</span><i>📄</i><h3>RTI help desk</h3><p>Guiding citizens to file and follow up RTI applications.</p></div>
+   <div class="wing"><span class="n">02</span><i>⚖️</i><h3>Legal awareness</h3><p>Free camps on basic rights, with volunteer lawyers.</p></div>
+   <div class="wing"><span class="n">03</span><i>🛒</i><h3>Consumer rights</h3><p>Help with complaints at consumer forums.</p></div>
+   <div class="wing"><span class="n">04</span><i>🧭</i><h3>Anti-corruption awareness</h3><p>Teaching citizens how to report to the right authority.</p></div>
+   <div class="wing"><span class="n">05</span><i>👩</i><h3>Women's rights</h3><p>Awareness on safety laws and helplines.</p></div>
+   <div class="wing"><span class="n">06</span><i>🧒</i><h3>Child protection</h3><p>Awareness on child rights and the 1098 helpline.</p></div>
+   <div class="wing"><span class="n">07</span><i>💻</i><h3>Cyber safety</h3><p>Workshops on online fraud and how to report it.</p></div>
+   <div class="wing"><span class="n">08</span><i>🚦</i><h3>Road safety</h3><p>Campaigns in schools and on highways.</p></div>
+  </div>
+  <p class="disc">We are a registered non-profit. We do not have any government, police or investigating powers. We guide citizens and report matters only to the competent authorities.</p>
+ </div>
+</section>
+<section class="sec how" id="join">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">Membership</span><h2>How membership works</h2></div><p>Apply online in five minutes. Your ID card and certificate are ready the same day after approval.</p></div>
+  <div class="steps">
+   <div class="step rv"><h3>Apply online</h3><p>Fill the form with your photo and ID proof.</p></div>
+   <div class="step rv"><h3>Pay the fee</h3><p>Pay by UPI, card or netbanking. Receipt on email.</p></div>
+   <div class="step rv"><h3>Get approved</h3><p>The state office checks and approves your application.</p></div>
+   <div class="step rv"><h3>Download ID card</h3><p>ID card, certificate and appointment letter as PDF.</p></div>
+  </div>
+  <div class="memb rv">
+   <div><h3>Choose your level</h3><p>Posts are given one per area: one district coordinator per district, one state coordinator per state.</p><a class="btn btn-r" href="../member-portal.html?o=cs">Apply now</a></div>
+   <div class="lvls"><div><span>Supporter member</span><b>₹XXX / year</b></div><div><span>Active volunteer</span><b>₹XXX / year</b></div><div><span>District coordinator</span><b>₹X,XXX / year</b></div><div><span>State coordinator</span><b>On approval</b></div></div>
+  </div>
+ </div>
+</section>
+<section class="sec" id="chapters">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">State chapters</span><h2>Where we work</h2></div><p>Click a state to see its office bearers and district units.</p></div>
+  <div class="states rv">
+   <a class="state" href="#"><b>Rajasthan</b><span>3,240 members</span><br><em>33 districts</em></a>
+   <a class="state" href="#"><b>Uttar Pradesh</b><span>2,860 members</span><br><em>41 districts</em></a>
+   <a class="state" href="#"><b>Delhi</b><span>1,420 members</span><br><em>11 districts</em></a>
+   <a class="state" href="#"><b>Haryana</b><span>1,180 members</span><br><em>18 districts</em></a>
+   <a class="state" href="#"><b>Madhya Pradesh</b><span>1,090 members</span><br><em>24 districts</em></a>
+   <a class="state" href="#"><b>Bihar</b><span>980 members</span><br><em>20 districts</em></a>
+   <a class="state" href="#"><b>Gujarat</b><span>760 members</span><br><em>15 districts</em></a>
+   <a class="state" href="#"><b>Maharashtra</b><span>690 members</span><br><em>14 districts</em></a>
+   <a class="state" href="#"><b>Punjab</b><span>540 members</span><br><em>12 districts</em></a>
+   <a class="state" href="#"><b>Uttarakhand</b><span>410 members</span><br><em>9 districts</em></a>
+   <a class="state" href="#"><b>Jharkhand</b><span>380 members</span><br><em>10 districts</em></a>
+   <a class="state" href="#"><b>West Bengal</b><span>450 members</span><br><em>11 districts</em></a>
+  </div>
+ </div>
+</section>
+<section class="sec" id="news" style="padding-top:0">
+ <div class="wrap two">
+  <div class="rv"><span class="lab">Leadership</span><h2 style="font-size:40px;color:var(--n);margin:12px 0 24px">National team</h2>
+   <div class="ld"><div class="pp"><i>A</i><div><b>Adv. Anjali Mehra</b><small>President</small></div></div><div class="pp"><i>R</i><div><b>Rajesh Tiwari</b><small>General Secretary</small></div></div><div class="pp"><i>S</i><div><b>Sameer Khan</b><small>Treasurer</small></div></div><div class="pp"><i>P</i><div><b>Priya Nair</b><small>Head, Women's wing</small></div></div></div></div>
+  <div class="rv"><span class="lab">News</span><h2 style="font-size:40px;color:var(--n);margin:12px 0 24px">Latest updates</h2>
+   <div class="nws"><a class="nw" href="#"><img src="../img/youth.jpg" alt=""><div><small>30 Nov 2026</small><h4>Cyber safety week: 120 school workshops in 8 districts</h4></div></a><a class="nw" href="#"><img src="../img/women.jpg" alt=""><div><small>18 Nov 2026</small><h4>Women's rights camp in Alwar draws 900 participants</h4></div></a><a class="nw" href="#"><img src="../img/raj-women.jpg" alt=""><div><small>05 Nov 2026</small><h4>New RTI help desk opens in Ajmer</h4></div></a></div></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#"><svg viewBox="0 0 46 52"><path d="M23 2l19 7v15c0 13-8 22-19 26C12 46 4 37 4 24V9z" fill="#e63946"/><path d="M17 26l4.5 4.5L30 21" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span><b>Civic Shield</b><small>Foundation for citizens' rights</small></span></a><p style="margin-top:14px">A registered non-profit trust for awareness of citizens' rights. No government, police or investigating powers.</p></div>
+   <div><h4>Members</h4><ul><li><a href="../member-portal.html?o=cs">Become a member</a></li><li><a href="#about">Verify a member</a></li><li><a href="../member-portal.html?o=cs">Member login</a></li><li><a href="../admin-premium.html">Admin panel (demo)</a></li></ul></div>
+   <div><h4>Organisation</h4><ul><li><a href="#wings">Our wings</a></li><li><a href="#chapters">State chapters</a></li><li><a href="#news">News</a></li><li><a href="#">Policies</a></li></ul></div>
+   <div><h4>Contact</h4><ul><li>Head office, Laxmi Nagar, New Delhi</li><li>+91 98XXX XXXXX</li><li>contact@example.org</li></ul></div>
+  </div>
+  <div class="fb">&copy; 2026 Civic Shield Foundation (demo). <span class="photo-credit">Demo website by Arvexa Filings. Name, numbers, fees and text are samples. <a href="../credits.html">Photo credits</a></span></div>
+ </div>
+</footer>
+<div class="demo-ribbon"><a href="/catalogue/premium"><b>DEMO</b>Premium &middot; Design 2</a><a href="../admin-premium.html">Admin demo</a></div>
+<button class="wa" type="button" aria-label="WhatsApp" data-toast="Demo: on your website this button opens WhatsApp with your number."><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1.1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.1 1.3c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3z"/></svg></button>
+<script src="../common.js" defer></script>
+</body>
+</html>

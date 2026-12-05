@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Green Bharat Network - Demo NGO website | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+:root{--f:#0f2c1a;--f2:#163d25;--f3:#1f5130;--lime:#a3d95b;--cream:#f3f1e7;--tx:#e9efe3;--mut:#9fb3a0;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--f);font-size:17px;line-height:1.65}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}p{margin:0}
+h1,h2,h3{font-family:Syne,sans-serif;font-weight:800;margin:0;line-height:1.02;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:12px;font:700 15.5px Manrope;transition:.25s;border:0;cursor:pointer}
+.btn-l{background:var(--lime);color:var(--f)}.btn-l:hover{background:#b8e57c;transform:translateY(-2px)}
+.btn-g{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--tx)}.btn-g:hover{box-shadow:inset 0 0 0 1.5px var(--lime);color:var(--lime)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 13px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.tag svg{width:16px;height:16px}
+header{position:sticky;top:0;z-index:40;background:rgba(15,44,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;height:78px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Syne;letter-spacing:-.01em}
+.logo svg{width:38px;height:38px}
+nav{margin-left:auto;display:flex;gap:28px;font-weight:600;font-size:15px;color:var(--mut)}
+nav a:hover{color:var(--lime)}
+.hd .btn{padding:11px 20px}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer}.burger span{display:block;width:24px;height:2px;background:var(--tx);margin:6px 0}
+/* hero */
+.hero{padding:70px 0 90px}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,96px);margin:18px 0 22px}
+.hero h1 span{color:var(--lime)}
+.hero .lead{font-size:19px;color:var(--mut);max-width:520px}
+.hero .ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.mos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 240px;gap:14px;position:relative}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.mos img:first-child{grid-row:span 2}
+.tc{position:absolute;left:-40px;bottom:30px;background:var(--lime);color:var(--f);border-radius:20px;padding:20px 24px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.tc small{font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.tc b{display:block;font:800 44px Syne;line-height:1}
+/* counter strip */
+.cs{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr)}
+.cg div{padding:34px 24px}.cg div+div{border-left:1px solid var(--line)}
+.cg b{display:block;font:800 46px Syne;color:var(--lime);line-height:1}
+.cg span{color:var(--mut);font-size:15px}
+/* tiers */
+.sec{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sh h2{font-size:clamp(38px,5vw,68px);margin-top:14px;max-width:680px}
+.sh p{max-width:400px;color:var(--mut)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ti{background:var(--f2);border:1px solid var(--line);border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;transition:.3s}
+.ti:hover{transform:translateY(-6px);border-color:rgba(163,217,91,.5)}
+.ti.hot{background:var(--cream);color:var(--f)}
+.ti .ic{font-size:40px}
+.ti h3{font-size:28px;margin:18px 0 6px}
+.ti .pr{font:800 30px Syne;color:var(--lime);margin-bottom:16px}.ti.hot .pr{color:var(--f3)}
+.ti ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px;font-size:15.5px;color:var(--mut)}
+.ti.hot ul{color:#3a4a3c}
+.ti li::before{content:"✓";margin-right:10px;color:var(--lime);font-weight:800}.ti.hot li::before{color:var(--f3)}
+.ti .btn{margin-top:auto;justify-content:center}
+.ti.hot .btn-l{background:var(--f);color:var(--lime)}
+/* chapters leaderboard */
+.cream{background:var(--cream);color:var(--f);border-radius:48px}
+.cream .sh p{color:#4d5f4f}.cream .tag{color:var(--f3)}
+.board{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+.lb{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #e3e1d3}
+.lb div{display:grid;grid-template-columns:50px 1fr 120px 90px;align-items:center;padding:16px 22px;border-bottom:1px solid #efede2;gap:10px}
+.lb div:first-child{background:var(--f);color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.lb .r{font:800 22px Syne;color:var(--f3)}
+.lb b{font-size:16.5px}.lb small{display:block;color:#6b7b6c;font-size:13.5px}
+.bar{height:8px;background:#ecebe0;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--f3);border-radius:8px}
+.lb .n{text-align:right;font-weight:700}
+.side img{width:100%;height:280px;object-fit:cover;border-radius:24px;margin-bottom:16px}
+.side .q{background:var(--f);color:var(--tx);border-radius:24px;padding:26px}
+.side .q b{font:800 24px Syne;color:var(--lime);display:block;margin-bottom:6px}
+/* events timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:28px;height:2px;background:var(--line)}
+.te{position:relative;padding-top:60px}
+.te::before{content:"";position:absolute;top:20px;left:0;width:18px;height:18px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(163,217,91,.2)}
+.te small{color:var(--lime);font-weight:700;letter-spacing:.06em}
+.te h3{font-size:22px;margin:6px 0}.te p{color:var(--mut);font-size:15px}
+footer{border-top:1px solid var(--line);padding:60px 0 30px;margin-top:60px;color:var(--mut);font-size:15px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+footer h4{color:var(--tx);font:700 15px Syne;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+footer .logo{color:var(--tx);margin-bottom:10px}
+.fb{padding-top:18px;font-size:13.5px}
+@media (max-width:1000px){
+ nav,.hd>.btn{display:none}.burger{display:block}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:78px;left:0;right:0;background:var(--f);padding:10px 24px 20px;border-bottom:1px solid var(--line)}
+ header.open nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .hg,.board{grid-template-columns:1fr}.tc{left:10px}
+ .cg,.tl{grid-template-columns:1fr 1fr}.cg div:nth-child(3){border-left:0}.tl::before{display:none}
+ .tiers{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.sec{padding:80px 0}.cream{border-radius:30px}
+ .lb div{grid-template-columns:36px 1fr 70px}.lb div>*:nth-child(3){display:none}
+}
+@media (max-width:560px){.mos{grid-template-rows:170px 170px}.tl,.fg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header data-header>
+ <div class="wrap hd">
+  <a class="logo" href="#"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="11" fill="#a3d95b"/><path d="M19 30V17M19 22c-5 0-8-3.5-8-8.5 5 0 8 3.5 8 8.5zm0-3c4.5 0 7-3 7-7.5-4.5 0-7 3-7 7.5z" stroke="#0f2c1a" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>Green Bharat</a>
+  <nav><a href="#join">Membership</a><a href="#chapters">Chapters</a><a href="#events">Events</a><a href="#contact">Contact</a><a href="../admin-premium.html">Admin demo</a></nav>
+  <a class="btn btn-l" href="../member-portal.html?o=gb">Join the network</a>
+  <button class="burger" data-menu aria-label="Menu"><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hg">
+  <div class="rv"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c5 3 8 7 8 12a8 8 0 0 1-16 0c0-5 3-9 8-12z"/></svg>A volunteer network since 2016</span>
+   <h1>Plant it. Grow it. <span>Guard it.</span></h1>
+   <p class="lead">Green Bharat Network is 22,000 members in 140 city and village chapters who plant trees, clean rivers and look after what they plant.</p>
+   <div class="ctas"><a class="btn btn-l" href="../member-portal.html?o=gb">Become a member</a><a class="btn btn-g" href="#chapters">Find your chapter</a></div></div>
+  <div class="mos rv"><img src="../img/env.jpg" alt=""><img src="../img/fields.jpg" alt=""><img src="../img/women-farmers.jpg" alt="">
+   <div class="tc"><small>Trees planted &amp; alive</small><b data-count="412000">4,12,000</b></div></div>
+ </div>
+</section>
+<section class="cs"><div class="wrap cg">
+ <div class="rv"><b data-count="22000" data-suf="+">22,000+</b><span>active members</span></div>
+ <div class="rv"><b data-count="140">140</b><span>chapters in 9 states</span></div>
+ <div class="rv"><b data-count="86" data-suf="%">86%</b><span>saplings survive 2 years</span></div>
+ <div class="rv"><b data-count="65">65</b><span>rivers &amp; ponds cleaned</span></div>
+</div></section>
+<section class="sec" id="join">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="tag">Membership</span><h2>Pick your role in the network</h2></div><p>Apply online, pay by UPI and download your member card. Chapter leads are approved by the state team.</p></div>
+  <div class="tiers">
+   <div class="ti rv"><div class="ic">🌱</div><h3>Green Member</h3><div class="pr">₹XXX / yr</div><ul><li>Digital member card</li><li>Join any chapter drive</li><li>Monthly green newsletter</li></ul><a class="btn btn-l" href="../member-portal.html?o=gb">Apply</a></div>
+   <div class="ti hot rv"><div class="ic">🌳</div><h3>Tree Guardian</h3><div class="pr">₹X,XXX / yr</div><ul><li>Adopt 10 saplings with GPS tags</li><li>Card + certificate</li><li>Yearly growth report of your trees</li><li>Priority for events</li></ul><a class="btn btn-l" href="../member-portal.html?o=gb">Apply</a></div>
+   <div class="ti rv"><div class="ic">🧭</div><h3>Chapter Lead</h3><div class="pr">On approval</div><ul><li>Run a chapter in your city</li><li>Appointment letter</li><li>Training and chapter kit</li></ul><a class="btn btn-l" href="../member-portal.html?o=gb">Apply</a></div>
+  </div>
+ </div>
+</section>
+<section class="sec cream" id="chapters">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="tag">Chapters</span><h2>This year's top chapters</h2></div><p>Every chapter's trees are counted twice a year. Here is the current leaderboard.</p></div>
+  <div class="board">
+   <div class="lb rv">
+    <div><span>#</span><span>Chapter</span><span>Progress</span><span style="text-align:right">Trees</span></div>
+    <div><span class="r">1</span><span><b>Indore</b><small>Madhya Pradesh &middot; 1,240 members</small></span><span class="bar"><i style="width:96%"></i></span><span class="n">38,400</span></div>
+    <div><span class="r">2</span><span><b>Jaipur</b><small>Rajasthan &middot; 1,080 members</small></span><span class="bar"><i style="width:88%"></i></span><span class="n">34,900</span></div>
+    <div><span class="r">3</span><span><b>Nashik</b><small>Maharashtra &middot; 860 members</small></span><span class="bar"><i style="width:74%"></i></span><span class="n">29,300</span></div>
+    <div><span class="r">4</span><span><b>Dehradun</b><small>Uttarakhand &middot; 740 members</small></span><span class="bar"><i style="width:66%"></i></span><span class="n">26,100</span></div>
+    <div><span class="r">5</span><span><b>Bhopal</b><small>Madhya Pradesh &middot; 690 members</small></span><span class="bar"><i style="width:58%"></i></span><span class="n">23,000</span></div>
+   </div>
+   <div class="side rv"><img src="../img/women-farmers.jpg" alt=""><div class="q"><b>No chapter near you?</b><p>Start one. With 25 members you can register a new chapter and become its lead.</p><a class="btn btn-l" href="../member-portal.html?o=gb" style="margin-top:16px">Start a chapter</a></div></div>
+  </div>
+ </div>
+</section>
+<section class="sec" id="events">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="tag">Events</span><h2>Coming up</h2></div><a class="btn btn-g" href="#">All events</a></div>
+  <div class="tl">
+   <div class="te rv"><small>14 DEC 2026</small><h3>River Chambal clean-up</h3><p>Kota chapter, 7 am, gloves and bags provided.</p></div>
+   <div class="te rv"><small>21 DEC 2026</small><h3>Seed ball workshop</h3><p>Online, for schools and members.</p></div>
+   <div class="te rv"><small>05 JAN 2027</small><h3>Tree census, Indore</h3><p>Counting and tagging 38,000 trees.</p></div>
+   <div class="te rv"><small>15 JUL 2027</small><h3>Monsoon mega drive</h3><p>1 lakh saplings in 140 chapters, one day.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer id="contact">
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#"><svg viewBox="0 0 38 38" width="34" height="34"><rect width="38" height="38" rx="11" fill="#a3d95b"/><path d="M19 30V17M19 22c-5 0-8-3.5-8-8.5 5 0 8 3.5 8 8.5z" stroke="#0f2c1a" stroke-width="2.2" fill="none"/></svg>Green Bharat Network</a><p>Registered society &middot; Reg. No. XXXX/2016 &middot; 12A &amp; 80G</p></div>
+   <div><h4>Members</h4><ul><li><a href="../member-portal.html?o=gb">Join</a></li><li><a href="../member-portal.html?o=gb">Verify a member</a></li><li><a href="../member-portal.html?o=gb">Member login</a></li><li><a href="../admin-premium.html">Admin (demo)</a></li></ul></div>
+   <div><h4>Network</h4><ul><li><a href="#chapters">Chapters</a></li><li><a href="#events">Events</a></li><li><a href="#">Tree map</a></li></ul></div>
+   <div><h4>Contact</h4><ul><li>Vijay Nagar, Indore, MP</li><li>+91 98XXX XXXXX</li><li>contact@example.org</li></ul></div>
+  </div>
+  <div class="fb">&copy; 2026 Green Bharat Network (demo). <span class="photo-credit">Demo website by Arvexa Filings. Name, numbers, fees and text are samples. <a href="../credits.html">Photo credits</a></span></div>
+ </div>
+</footer>
+<div class="demo-ribbon"><a href="/catalogue/premium"><b>DEMO</b>Premium &middot; Design 4</a><a href="../admin-premium.html">Admin demo</a></div>
+<button class="wa" type="button" aria-label="WhatsApp" data-toast="Demo: on your website this button opens WhatsApp with your number."><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1.1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.1 1.3c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3z"/></svg></button>
+<script src="../common.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Member portal demo | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@700&family=Playfair+Display:wght@700&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--p:#7a1022;--pd:#4a0814;--a:#e0b046;--bg:#f6f5f2;--line:#e4e1da;--ink:#1d1b19;--mut:#6b6762}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Hind,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.hi body,html[lang=hi] body{font-family:Hind,Inter,sans-serif;font-size:17px}
+.note{background:#fff7d6;color:#6b5100;border-bottom:1px solid #f1df95;padding:10px 16px;text-align:center;font-size:14px}
+.note a{text-decoration:underline;font-weight:600}
+.hd{background:var(--p);color:#fff}
+.hd .w{max-width:1100px;margin:0 auto;padding:22px;display:flex;align-items:center;gap:14px}
+.hd i{width:46px;height:46px;border-radius:50%;background:var(--a);color:var(--pd);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px}
+.hd b{font-size:21px;display:block;line-height:1.2}.hd small{opacity:.8}
+.w{max-width:1100px;margin:0 auto;padding:0 22px}
+.tabs{display:flex;gap:6px;margin:-1px 0 0;background:var(--pd)}
+.tabs .w{display:flex;gap:4px}
+.tabs button{border:0;background:none;color:#ffffffb3;font-weight:600;font-size:15px;font-family:inherit;padding:14px 20px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:#fff;border-color:var(--a)}
+.pane{display:none;padding:34px 0 80px}.pane.on{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.box h2{margin:0 0 6px;font-size:22px}.box p.s{color:var(--mut);margin:0 0 20px;font-size:15px}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.steps span{flex:1;height:6px;border-radius:6px;background:var(--line)}.steps span.on{background:var(--p)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px;margin-bottom:14px}
+input,select,textarea{font:inherit;font-weight:400;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fcfbf9;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--p)}
+.fee{display:flex;justify-content:space-between;align-items:center;background:#faf6ee;border:1px dashed var(--a);border-radius:10px;padding:12px 16px;margin:6px 0 16px;font-weight:600}
+.fee b{font-size:20px;color:var(--p)}
+.consent{display:flex;gap:10px;font-weight:400;color:var(--mut);font-size:14px}.consent input{width:17px;height:17px;margin-top:3px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;font-weight:700;font-size:15.5px;font-family:inherit;border:0;cursor:pointer;background:var(--p);color:#fff;transition:.2s}
+.btn:hover{background:var(--pd)}
+.btn.alt{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+/* id card */
+.idc{width:100%;max-width:380px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.45);border:1px solid var(--line)}
+.idc .h{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:13px 16px;display:flex;gap:10px;align-items:center}
+.idc .h i{width:38px;height:38px;border-radius:50%;background:var(--a);color:var(--pd);display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
+.idc .h b{display:block;font-size:15.5px;line-height:1.2}.idc .h small{font-size:11.5px;opacity:.85}
+.idc .bd{display:flex;gap:14px;padding:16px}
+.idc .ph{width:88px;height:108px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--p));color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+.idc h4{margin:0;font-size:17px}.idc .post{color:var(--p);font-weight:700;font-size:13.5px}
+.idc dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 8px;font-size:12.5px;line-height:1.6}.idc dt{color:var(--mut)}.idc dd{margin:0;font-weight:600}
+.idc .f{display:flex;justify-content:space-between;align-items:center;background:#f7f4ec;padding:9px 16px;font-size:11.5px;border-top:3px solid var(--a)}
+.idc .f svg{width:40px;height:40px}
+.cert{background:#fffdf6;border:2px solid var(--a);padding:10px;margin-top:22px}
+.cert>div{border:1px solid var(--a);padding:22px 24px;text-align:center}
+.cert .t{font:700 22px "Playfair Display","Noto Serif Devanagari",serif;color:var(--p);margin:6px 0 10px}
+.cert p{font-size:13.5px;margin:0}
+.cert .sg{display:flex;justify-content:space-between;margin-top:22px;font-size:12px}
+.cert .sg span{border-top:1px solid #555;padding-top:3px;min-width:80px}
+.side h3{margin:0 0 12px;font-size:17px}
+.side ul{margin:0 0 6px;padding-left:18px;color:var(--mut);font-size:15px}
+.done{display:none;text-align:center;padding:20px 0}
+.done.show{display:block}
+.done .ok{display:inline-flex;align-items:center;gap:8px;background:#e7f7ee;color:#11643b;font-weight:700;padding:8px 16px;border-radius:30px;margin-bottom:16px}
+.vf{display:flex;gap:10px;margin:10px 0 20px}.vf input{flex:1}
+#vres{display:none}
+@media (max-width:860px){.grid,.f2{grid-template-columns:1fr}.tabs button{padding:12px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="note" id="note"></div>
+<div class="hd"><div class="w"><i id="mk">J</i><div><b id="org"></b><small id="tag"></small></div></div></div>
+<div class="tabs"><div class="w" id="tabs"></div></div>
+<div class="w">
+ <section class="pane on" id="p0">
+  <div class="grid">
+   <div class="box"><div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+    <h2 id="fh"></h2><p class="s" id="fs"></p>
+    <form id="fm">
+     <div class="f2"><label><span data-l="name"></span><input id="nm" required></label><label><span data-l="father"></span><input required></label></div>
+     <div class="f2"><label><span data-l="mobile"></span><input type="tel" required></label><label><span data-l="email"></span><input type="email"></label></div>
+     <div class="f2"><label><span data-l="state"></span><select><option>Rajasthan</option><option>Uttar Pradesh</option><option>Madhya Pradesh</option><option>Haryana</option><option>Bihar</option></select></label><label><span data-l="district"></span><input id="ds" required></label></div>
+     <label><span data-l="level"></span><select id="lv"></select></label>
+     <div class="fee"><span data-l="fee"></span><b id="fee"></b></div>
+     <div class="f2"><label><span data-l="photo"></span><input type="file" accept="image/*"></label><label><span data-l="aadhaar"></span><input type="file" accept="image/*"></label></div>
+     <label class="consent"><input type="checkbox" required><span data-l="consent"></span></label>
+     <button class="btn" type="submit" id="pay"></button>
+    </form>
+    <div class="done" id="done"><span class="ok" data-l="success"></span><p data-l="after" style="color:var(--mut)"></p></div>
+   </div>
+   <div class="side"><div class="idc" id="card"></div><div class="cert" id="cert"></div></div>
+  </div>
+ </section>
+ <section class="pane" id="p1"><div class="box" style="max-width:640px;margin:0 auto"><h2 data-l="vh"></h2><p class="s" data-l="vs"></p>
+  <form class="vf" id="vf"><input id="vid" required><button class="btn" type="submit" data-l="check"></button></form>
+  <div id="vres"><p style="color:#11643b;font-weight:700" data-l="verified"></p><div class="idc" id="card2"></div><p class="s" style="margin-top:14px" data-l="vdemo"></p></div></div></section>
+ <section class="pane" id="p2"><div class="box" style="max-width:460px;margin:0 auto"><h2 data-l="lh"></h2><p class="s" data-l="ls"></p>
+  <form data-demo="" id="lf"><label><span data-l="mobile"></span><input type="tel" required></label><label><span data-l="otp"></span><input required></label><button class="btn" type="submit" style="width:100%" data-l="login"></button><div class="form-ok"></div></form></div></section>
+</div>
+<div class="demo-ribbon"><a href="javascript:history.back()"><b>DEMO</b>Member portal</a><a id="adm" href="admin-premium.html">Admin demo</a></div>
+<script>
+(function(){
+var O={js:{n:"जन शक्ति सेवा संगठन",t:"सदस्य पोर्टल",m:"ज",p:"#7a1022",pd:"#4a0814",a:"#e0b046",hi:1,id:"JSS-RJ-0",post:["सामान्य सदस्य","आजीवन सदस्य","ज़िला पदाधिकारी","प्रदेश पदाधिकारी"]},
+ cs:{n:"Civic Shield Foundation",t:"Member portal",m:"CS",p:"#13294b",pd:"#0a1830",a:"#e63946",id:"CSF-DL-0",post:["Supporter Member","Active Volunteer","District Coordinator","State Coordinator"]},
+ ms:{n:"महिला शक्ति मंच",t:"सदस्य पोर्टल",m:"म",p:"#6b1f5c",pd:"#3f0f36",a:"#f59fb4",hi:1,id:"MSM-UP-0",post:["सदस्य","सक्रिय सदस्य","ब्लॉक संयोजिका","ज़िला अध्यक्ष"]},
+ gb:{n:"Green Bharat Network",t:"Member portal",m:"GB",p:"#1f5130",pd:"#0f2c1a",a:"#a3d95b",id:"GBN-MP-0",post:["Green Member","Tree Guardian","Chapter Lead","State Lead"]},
+ yp:{n:"Yuva Parivartan",t:"Member portal",m:"YP",p:"#5b21b6",pd:"#2e1065",a:"#ff8a3d",id:"YPV-BR-0",post:["Youth Member","Campus Ambassador","District Captain","State Captain"]}};
+var q=(location.search.match(/o=(\w+)/)||[])[1]; var o=O[q]||O.js;
+var r=document.documentElement.style; r.setProperty('--p',o.p);r.setProperty('--pd',o.pd);r.setProperty('--a',o.a);
+if(o.hi) document.documentElement.lang='hi';
+var L=o.hi?{note:'यह सदस्य पोर्टल का <b>डेमो</b> है। असली वेबसाइट पर सदस्य ऑनलाइन आवेदन और भुगतान करेगा, एडमिन मंज़ूरी देगा और आईडी कार्ड अपने आप बनेगा। <a href="javascript:history.back()">&larr; वापस वेबसाइट पर</a>',tabs:['सदस्य बनें','सदस्य सत्यापन','सदस्य लॉगिन'],fh:'सदस्यता आवेदन',fs:'फ़ॉर्म भरें, शुल्क दें और आईडी कार्ड पाएँ। दाईं ओर देखें आपका कार्ड कैसा दिखेगा।',name:'पूरा नाम',father:'पिता / पति का नाम',mobile:'मोबाइल नंबर',email:'ईमेल',state:'राज्य',district:'ज़िला',level:'सदस्यता स्तर / पद',fee:'शुल्क',photo:'आपकी फ़ोटो',aadhaar:'आधार कार्ड (आगे)',consent:'मैं संगठन के नियमों से सहमत हूँ और सदस्यता के लिए मेरी जानकारी रखने की अनुमति देता/देती हूँ।',pay:'UPI से शुल्क भरें और जमा करें',success:'✔ आवेदन जमा (डेमो)',after:'असली वेबसाइट पर: भुगतान → एडमिन मंज़ूरी → आईडी कार्ड, नियुक्ति पत्र और प्रमाण पत्र PDF अपने आप।',vh:'सदस्य सत्यापन',vs:'आईडी कार्ड पर छपी सदस्य आईडी डालें।',check:'जाँचें',verified:'✔ सत्यापित सदस्य',vdemo:'डेमो: कोई भी आईडी डालने पर यही नमूना दिखेगा।',lh:'सदस्य लॉगिन',ls:'मोबाइल नंबर और OTP से लॉगिन करें, फिर कार्ड और प्रमाण पत्र डाउनलोड करें।',otp:'OTP',login:'लॉगिन',ld:'डेमो: लॉगिन के बाद सदस्य अपना आईडी कार्ड, प्रमाण पत्र और रसीद डाउनलोड कर सकेगा।',card:'सदस्य पहचान पत्र',fatherL:'पिता',distL:'ज़िला',idL:'सदस्य आईडी',valid:'मान्य: 31 मार्च 2027',cert:'सदस्यता प्रमाण पत्र',certTx:function(n,p){return 'प्रमाणित किया जाता है कि '+n+' संगठन के पंजीकृत '+p+' हैं और उन्होंने समाज सेवा का संकल्प लिया है।'},sig1:'सचिव',sig2:'अध्यक्ष',fees:['₹XXX / वर्ष','₹X,XXX एक बार','₹X,XXX / वर्ष','मंज़ूरी पर']}
+:{note:'This is a <b>demo</b> of the member portal. On the real website members apply and pay online, the admin approves, and the ID card is generated automatically. <a href="javascript:history.back()">&larr; Back to the website</a>',tabs:['Become a member','Verify a member','Member login'],fh:'Membership application',fs:'Fill the form, pay the fee and get your ID card. See on the right how your card will look.',name:'Full name',father:'Father / husband name',mobile:'Mobile number',email:'Email',state:'State',district:'District',level:'Membership level / post',fee:'Fee',photo:'Your photo',aadhaar:'Aadhaar (front)',consent:'I agree to the rules of the organisation and allow it to keep my details for membership.',pay:'Pay fee by UPI & submit',success:'✔ Application submitted (demo)',after:'On the real website: payment → admin approval → ID card, appointment letter and certificate PDFs, automatically.',vh:'Verify a member',vs:'Enter the member ID printed on the ID card.',check:'Verify',verified:'✔ Verified member',vdemo:'Demo: any ID shows this sample.',lh:'Member login',ls:'Log in with mobile number and OTP, then download your card and certificate.',otp:'OTP',login:'Log in',ld:'Demo: after login the member can download the ID card, certificate and receipts.',card:'Member identity card',fatherL:'Father',distL:'District',idL:'Member ID',valid:'Valid till 31 Mar 2027',cert:'Certificate of Membership',certTx:function(n,p){return 'This is to certify that '+n+' is a registered '+p+' of the organisation and has pledged to serve society.'},sig1:'Secretary',sig2:'President',fees:['₹XXX / year','₹X,XXX one time','₹X,XXX / year','On approval']};
+document.title=o.n+' - '+o.t+' (demo)';
+document.getElementById('note').innerHTML=L.note;
+document.getElementById('mk').textContent=o.m;document.getElementById('org').textContent=o.n;document.getElementById('tag').textContent=o.t;
+document.getElementById('tabs').innerHTML=L.tabs.map(function(t,i){return '<button type="button"'+(i?'':' class="on"')+' data-p="'+i+'">'+t+'</button>'}).join('');
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.pane').forEach(function(p,i){p.classList.toggle('on',i==b.dataset.p)})}});
+document.querySelectorAll('[data-l]').forEach(function(e){var v=L[e.getAttribute('data-l')];if(typeof v==='string')e.textContent=v});
+document.getElementById('fh').textContent=L.fh;document.getElementById('fs').textContent=L.fs;document.getElementById('pay').textContent=L.pay;
+document.getElementById('vid').placeholder=o.id+'4512';document.getElementById('lf').setAttribute('data-demo',L.ld);
+var lv=document.getElementById('lv');lv.innerHTML=o.post.map(function(p,i){return '<option value="'+i+'">'+p+'</option>'}).join('');
+function card(n,p,d){var ini=(n||'?').trim().split(/\s+/).map(function(x){return x[0]}).slice(0,2).join('');
+ return '<div class="h"><i>'+o.m+'</i><div><b>'+o.n+'</b><small>'+L.card+'</small></div></div><div class="bd"><div class="ph">'+ini+'</div><div><h4>'+n+'</h4><div class="post">'+p+'</div><dl><dt>'+L.fatherL+'</dt><dd>'+(o.hi?'श्री महेश कुमार':'Mahesh Kumar')+'</dd><dt>'+L.distL+'</dt><dd>'+d+'</dd><dt>'+L.idL+'</dt><dd>'+o.id+'4512</dd></dl></div></div><div class="f"><span>'+L.valid+'</span><svg viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><g fill="#222"><path d="M1 1h6v6H1zM14 1h6v6h-6zM1 14h6v6H1z"/><path fill="#fff" d="M2 2h4v4H2zM15 2h4v4h-4zM2 15h4v4H2z"/><path d="M3 3h2v2H3zM16 3h2v2h-2zM3 16h2v2H3zM9 1h2v3H9zM9 6h3v2H9zM8 9h4v2H8zM14 9h2v3h-2zM17 9h3v2h-3zM1 9h3v2H1zM9 13h2v3H9zM12 14h3v2h-3zM16 14h2v4h-2zM9 18h4v2H9z"/></g></svg></div>'}
+function upd(){var n=document.getElementById('nm').value||(o.hi?'राहुल कुमार':'Rahul Kumar');var p=o.post[lv.value||0];var d=document.getElementById('ds').value||(o.hi?'जयपुर':'Jaipur');
+ document.getElementById('card').innerHTML=card(n,p,d);document.getElementById('fee').textContent=L.fees[lv.value||0];
+ document.getElementById('cert').innerHTML='<div><i style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--a);color:var(--pd);font-style:normal;font-weight:800">'+o.m+'</i><div style="font-weight:700;margin-top:6px">'+o.n+'</div><div class="t">'+L.cert+'</div><p>'+L.certTx(n,p)+'</p><div class="sg"><span>12-03-2026</span><span>'+L.sig1+'</span><span>'+L.sig2+'</span></div></div>'}
+['nm','ds'].forEach(function(i){document.getElementById(i).addEventListener('input',upd)});lv.addEventListener('change',upd);upd();
+document.getElementById('fm').addEventListener('submit',function(e){e.preventDefault();this.style.display='none';document.getElementById('done').classList.add('show');document.querySelectorAll('.steps span').forEach(function(s){s.classList.add('on')})});
+document.getElementById('vf').addEventListener('submit',function(e){e.preventDefault();document.getElementById('card2').innerHTML=card(o.hi?'राहुल कुमार':'Rahul Kumar',o.post[2],o.hi?'जयपुर':'Jaipur');document.getElementById('vres').style.display='block'});
+})();
+</script>
+<script src="common.js" defer></script>
+</body>
+</html>

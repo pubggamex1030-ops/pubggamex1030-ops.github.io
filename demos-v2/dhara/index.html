@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Dhara Gram Vikas - Demo NGO website | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+:root{--leaf:#3e6b2e;--deep:#20361a;--soil:#9a5b2e;--sand:#f4efe2;--wheat:#e9c46a;--ink:#1f2a1b;--mut:#5d6b56;--r:28px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--sand);font-size:17.5px;line-height:1.65}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}p{margin:0}
+h1,h2,h3{font-family:"Young Serif",serif;font-weight:400;margin:0;line-height:1.12}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:50px;font-weight:700;transition:.25s;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn-w{background:var(--wheat);color:var(--deep)}.btn-w:hover{background:#f2d27f;transform:translateY(-2px)}
+.btn-l{background:var(--leaf);color:#fff}.btn-l:hover{background:var(--deep)}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}.btn-ghost:hover{background:#fff;color:var(--deep)}
+.sm{font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soil)}
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:.3s;color:#fff}
+header.sc,header.open{background:rgba(244,239,226,.96);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.hd{display:flex;align-items:center;height:84px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Young Serif";font-size:24px}
+.logo svg{width:38px;height:38px}
+nav{margin-left:auto;display:flex;gap:30px;font-weight:600}
+nav a{opacity:.9}nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;color:inherit}.burger span{display:block;width:26px;height:2px;background:currentColor;margin:6px 0}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:130px 0 0;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,28,12,.55),rgba(16,28,12,.35) 45%,rgba(16,28,12,.75));z-index:1}
+.hero .in{position:relative;z-index:2;max-width:880px;padding:0 24px}
+.hero .sm{color:var(--wheat)}
+.hero h1{font-size:clamp(44px,6.6vw,92px);margin:18px 0 20px}
+.hero p{font-size:20px;opacity:.92;max-width:620px;margin:0 auto}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.glass{position:relative;z-index:2;margin-top:70px;margin-bottom:60px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:24px;max-width:960px;width:calc(100% - 48px)}
+.glass div{padding:22px 16px}.glass div+div{border-left:1px solid rgba(255,255,255,.2)}
+.glass b{display:block;font-family:"Young Serif";font-size:36px;line-height:1.1;color:var(--wheat)}
+.glass span{font-size:14.5px;opacity:.9}
+.wave{display:block;width:100%;height:70px;margin-top:-1px}
+/* approach */
+.sec{padding:100px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,4.2vw,56px);max-width:620px;margin-top:12px}
+.sh p{max-width:400px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:8%;right:8%;border-top:2px dashed rgba(154,91,46,.45)}
+.step{position:relative;text-align:center;padding:0 10px}
+.step i{width:68px;height:68px;border-radius:50%;background:var(--sand);border:2px solid var(--soil);display:grid;place-items:center;margin:0 auto 20px;font-style:normal;font-family:"Young Serif";font-size:26px;color:var(--soil);position:relative}
+.step h3{font-size:25px;margin-bottom:8px}.step p{color:var(--mut)}
+/* programmes */
+.green{background:var(--deep);color:#eef0e4;border-radius:48px 48px 0 0}
+.green .sm{color:var(--wheat)}.green .sh p{color:#c7cfbb}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.p{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px;transition:.3s}
+.p:hover{background:rgba(255,255,255,.09)}
+.p img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid rgba(233,196,106,.35)}
+.p h3{font-size:27px;margin-bottom:8px;color:#fff}.p p{color:#c7cfbb;font-size:16px}
+.p .tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--wheat)}
+/* gallery scroller */
+.scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 20px;margin:0 -24px;scrollbar-width:thin}
+.scroller img{flex:0 0 auto;width:420px;height:300px;object-fit:cover;border-radius:22px;scroll-snap-align:start}
+.scroller img:nth-child(even){width:300px}
+/* contact */
+.cbox{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -40px rgba(32,54,26,.5)}
+.cbox .info{padding:50px}
+.cbox h2{font-size:clamp(32px,3.6vw,46px);margin:12px 0 16px}
+.row{display:flex;gap:14px;margin-top:18px}.row b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soil)}
+form{display:grid;gap:12px;margin-top:26px}
+input,textarea{width:100%;font:inherit;padding:14px 16px;border:1.5px solid #e2dccb;border-radius:14px;background:var(--sand)}
+input:focus,textarea:focus{outline:none;border-color:var(--leaf)}
+.consent{display:flex;gap:10px;font-size:14px;color:var(--mut)}.consent input{width:18px;height:18px;margin-top:3px;flex:none}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.3) saturate(.8)}
+footer{background:var(--deep);color:#c7cfbb;padding:60px 0 34px;margin-top:100px}
+.fg{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff}
+.fb{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
+@media (max-width:960px){
+ nav{display:none}.burger{display:block}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:84px;left:0;right:0;background:var(--sand);padding:10px 24px 20px}
+ header.open nav a{padding:10px 0;border-bottom:1px solid #e2dccb}
+ .glass{grid-template-columns:1fr 1fr}.glass div:nth-child(3){border-left:0}
+ .steps,.pgrid,.cbox{grid-template-columns:1fr}.steps::before{display:none}
+ .p{grid-template-columns:120px 1fr}.p img{width:120px;height:120px}
+ .cbox .info{padding:30px 22px}.scroller img{width:300px;height:220px}.scroller img:nth-child(even){width:220px}
+ .sec{padding:70px 0}
+}
+@media (max-width:560px){.p{grid-template-columns:1fr;text-align:center}.p img{margin:0 auto}}
+</style>
+</head>
+<body>
+<header data-header>
+ <div class="wrap hd">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#e9c46a"/><path d="M20 31V15M20 22c-6 0-9-4-9-9 6 0 9 4 9 9zm0-2c5 0 8-3 8-8-5 0-8 3-8 8z" stroke="#20361a" stroke-width="2.2" fill="#3e6b2e" stroke-linejoin="round"/></svg>Dhara</a>
+  <nav><a href="#about">Our approach</a><a href="#work">Programmes</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <button class="burger" data-menu aria-label="Menu"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <img src="../img/fields.jpg" alt="Green village fields">
+ <div class="in rv">
+  <span class="sm">Dhara Gram Vikas Sansthan &middot; since 2012</span>
+  <h1>Healthy soil, clean water, thriving villages.</h1>
+  <p>We work with farming families on water, soil and income, so that villages can grow without leaving their land.</p>
+  <div class="ctas"><a class="btn btn-w" href="#work">Explore our work</a><a class="btn btn-ghost" href="#contact">Partner with us</a></div>
+ </div>
+ <div class="glass rv">
+  <div><b data-count="64">64</b><span>villages</span></div>
+  <div><b data-count="210">210</b><span>water structures</span></div>
+  <div><b data-count="5200" data-suf="+">5,200+</b><span>farmers trained</span></div>
+  <div><b data-count="1" data-suf=" lakh">1 lakh</b><span>trees planted</span></div>
+ </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 0h1440v20c-240 40-480 50-720 30S240 10 0 40z" fill="#20361a" opacity=".12"/></svg>
+<section class="sec" id="about" style="padding-top:60px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="sm">Our approach</span><h2>We listen first, then work side by side</h2></div><p>No outside plan is pushed on a village. Every project starts in the village meeting and is run by a village committee.</p></div>
+  <div class="steps">
+   <div class="step rv"><i>1</i><h3>Listen</h3><p>Village meetings with farmers, women and youth to understand the real problem.</p></div>
+   <div class="step rv"><i>2</i><h3>Build together</h3><p>Check dams, ponds and soil work, with villagers giving labour and ideas.</p></div>
+   <div class="step rv"><i>3</i><h3>Hand over</h3><p>A trained village committee looks after the work long after we leave.</p></div>
+  </div>
+ </div>
+</section>
+<section class="sec green" id="work">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="sm">Programmes</span><h2 style="color:#fff">Where we put our energy</h2></div><p>Four programmes that support each other: water feeds the soil, soil feeds the family.</p></div>
+  <div class="pgrid">
+   <article class="p rv"><img src="../img/women-farmers.jpg" alt=""><div><h3>Natural farming</h3><p>Low-cost organic methods that cut costs and improve the soil year after year.</p><span class="tag">2,100 farmers</span></div></article>
+   <article class="p rv"><img src="../img/raj-women.jpg" alt=""><div><h3>Water for every home</h3><p>Ponds, check dams and rooftop tanks so wells do not run dry in summer.</p><span class="tag">210 structures</span></div></article>
+   <article class="p rv"><img src="../img/env.jpg" alt=""><div><h3>Green cover</h3><p>Fruit and shade trees planted with schools and looked after for three years.</p><span class="tag">1 lakh trees</span></div></article>
+   <article class="p rv"><img src="../img/tribal-women.jpg" alt="" style="object-position:center 25%"><div><h3>Women farmers</h3><p>Land rights, training and market links for women who do most of the farm work.</p><span class="tag">900 women</span></div></article>
+  </div>
+ </div>
+</section>
+<section class="sec" id="gallery">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="sm">Gallery</span><h2>Life in our villages</h2></div><p>Swipe to see more photos from the field.</p></div>
+  <div class="scroller rv"><img src="../img/fields.jpg" alt=""><img src="../img/women-farmers.jpg" alt=""><img src="../img/raj-women.jpg" alt=""><img src="../img/red-soil.jpg" alt=""><img src="../img/env.jpg" alt=""><img src="../img/smiling-girls.jpg" alt=""></div>
+ </div>
+</section>
+<section id="contact">
+ <div class="wrap"><div class="cbox rv">
+  <div class="info"><span class="sm">Contact</span><h2>Visit a village with us</h2><p style="color:var(--mut)">Partners, volunteers and students are welcome to see our work on the ground.</p>
+   <div class="row"><div><b>Office</b>Village &amp; Post Khera, District Tonk, Rajasthan</div></div>
+   <div class="row"><div><b>Phone / Email</b>+91 98XXX XXXXX &middot; contact@example.org</div></div>
+   <form data-demo="Demo form: on your website this message reaches your email and WhatsApp.">
+    <input placeholder="Your name" required><input placeholder="Mobile number" type="tel" required><textarea rows="3" placeholder="Your message" required></textarea>
+    <label class="consent"><input type="checkbox" required> I agree that Dhara may contact me about my message.</label>
+    <button class="btn btn-l" type="submit" style="justify-self:start">Send message</button><div class="form-ok"></div>
+   </form></div>
+  <div class="map"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=Tonk%20Rajasthan&amp;z=11&amp;output=embed"></iframe></div>
+ </div></div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fg"><a class="logo" href="#"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#e9c46a"/><path d="M20 31V15M20 22c-6 0-9-4-9-9 6 0 9 4 9 9zm0-2c5 0 8-3 8-8-5 0-8 3-8 8z" stroke="#20361a" stroke-width="2.2" fill="#3e6b2e" stroke-linejoin="round"/></svg>Dhara Gram Vikas Sansthan</a><span>Registered society &middot; Reg. No. XXXX/2012 &middot; Tonk, Rajasthan</span></div>
+  <div class="fb">&copy; 2026 Dhara (demo). <span class="photo-credit">Demo website by Arvexa Filings. Name, numbers and text are samples. <a href="../credits.html">Photo credits</a></span></div>
+ </div>
+</footer>
+<a class="demo-ribbon" href="/catalogue/basic"><b>DEMO</b>Basic &middot; Design 4</a>
+<button class="wa" type="button" aria-label="WhatsApp" data-toast="Demo: on your website this button opens WhatsApp with your number."><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1.1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.1 1.3c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3z"/></svg></button>
+<script src="../common.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>महिला शक्ति मंच - डेमो वेबसाइट | Arvexa Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Hind:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../common.css">
+<style>
+:root{--pl:#6b1f5c;--pd:#3f0f36;--pk:#f59fb4;--rose:#fde8ee;--lav:#f3ecf6;--gold:#e8a33d;--ink:#2d1428;--mut:#6f5869}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Hind,system-ui,sans-serif;color:var(--ink);font-size:18.5px;line-height:1.7;background:#fffbfc}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}p{margin:0}
+h1,h2,h3{font-family:Amita,serif;font-weight:700;margin:0;line-height:1.35}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:50px;font:700 17px Hind;transition:.25s;border:2px solid transparent;cursor:pointer}
+.btn-p{background:var(--pl);color:#fff;box-shadow:0 12px 26px -12px rgba(107,31,92,.8)}.btn-p:hover{background:var(--pd);transform:translateY(-2px)}
+.btn-k{background:var(--pk);color:var(--pd)}.btn-k:hover{background:#f7b3c4}
+.btn-o{border-color:var(--pl);color:var(--pl)}.btn-o:hover{background:var(--pl);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:var(--pl);font-weight:700;font-size:15px;padding:6px 16px;border-radius:30px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,251,252,.92);backdrop-filter:blur(10px)}
+header.sc{box-shadow:0 4px 24px rgba(107,31,92,.1)}
+.hd{display:flex;align-items:center;height:86px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:50px;height:50px}
+.logo b{font-family:Amita;font-size:25px;color:var(--pl);display:block;line-height:1.2}
+.logo small{font-size:13.5px;color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:24px;font-weight:600}
+nav a:hover{color:var(--pl)}
+.hd .btn{padding:10px 22px;font-size:16px}
+.burger{display:none;margin-left:auto;background:var(--rose);border:0;border-radius:12px;padding:10px;cursor:pointer}.burger span{display:block;width:22px;height:2px;background:var(--pl);margin:5px 0}
+/* hero */
+.hero{padding:40px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,var(--rose),transparent 70%);right:-200px;top:-200px;z-index:-1}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,70px);color:var(--pl);margin:16px 0 18px}
+.hero h1 span{color:var(--gold)}
+.hero .lead{font-size:20.5px;color:var(--mut);max-width:540px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.circ{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin-left:auto}
+.circ>img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 25%;border:12px solid #fff;box-shadow:0 40px 80px -40px rgba(107,31,92,.6)}
+.circ .orb{position:absolute;inset:-26px;border-radius:50%;border:2px dashed var(--pk);animation:sp 50s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bub{position:absolute;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(107,31,92,.5);display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.bub b{font-family:Amita;font-size:26px;color:var(--pl)}
+.bub.b1{left:-20px;top:16%}.bub.b2{right:-10px;bottom:12%}
+.avs{display:flex}.avs i{width:34px;height:34px;border-radius:50%;border:3px solid #fff;margin-left:-10px;font-style:normal;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.avs i:first-child{margin-left:0}
+/* benefits */
+.sec{padding:100px 0}
+.sh{text-align:center;max-width:720px;margin:0 auto 50px}
+.sh h2{font-size:clamp(32px,4vw,52px);color:var(--pl);margin-top:12px}
+.sh p{color:var(--mut)}
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bn{background:#fff;border-radius:28px;padding:30px;border:1px solid #f3dfe6;transition:.3s}
+.bn:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(107,31,92,.5)}
+.bn .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;margin-bottom:18px}
+.bn h3{font-size:24px;color:var(--pl);margin-bottom:8px}.bn p{color:var(--mut);font-size:16.5px}
+/* member card cta */
+.mc{background:linear-gradient(135deg,var(--pd),var(--pl));color:#fff;border-radius:40px;padding:60px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.mc::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(245,159,180,.15)}
+.mc h2{font-size:clamp(32px,3.8vw,48px);margin:12px 0 14px}
+.mc p{opacity:.9;margin-bottom:24px}
+.mc ol{margin:0 0 26px;padding-left:22px;display:grid;gap:6px}
+.card{position:relative;z-index:1;background:linear-gradient(135deg,#fff 0%,#fde8ee 100%);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6);transform:rotate(-4deg);max-width:400px;margin-left:auto;transition:.5s}
+.card:hover{transform:rotate(0)}
+.card .t{display:flex;justify-content:space-between;align-items:center}
+.card .t b{font-family:Amita;color:var(--pl);font-size:20px}
+.card .t span{background:var(--pl);color:#fff;font-size:12px;padding:3px 10px;border-radius:20px}
+.card .m{display:flex;gap:16px;align-items:center;margin:20px 0}
+.card .ph{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--pl));display:grid;place-items:center;color:#fff;font-family:Amita;font-size:28px;flex:none}
+.card h4{margin:0;font-size:20px}.card small{color:var(--mut)}
+.card .row{display:flex;justify-content:space-between;font-size:14px;border-top:1px dashed #e9c5d1;padding-top:12px}
+.card .row b{display:block;color:var(--pl)}
+/* districts */
+.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.d{background:var(--lav);border-radius:20px;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.d b{font-size:19px}.d span{font-family:Amita;color:var(--pl);font-size:26px}
+.d small{display:block;color:var(--mut);font-size:14px}
+/* events */
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.e{border-radius:28px;overflow:hidden;background:#fff;border:1px solid #f3dfe6}
+.e img{width:100%;height:210px;object-fit:cover}
+.e .b{padding:22px;display:flex;gap:16px}
+.e .dt{flex:none;width:64px;height:70px;border-radius:16px;background:var(--rose);color:var(--pl);display:grid;place-items:center;text-align:center;line-height:1.1;font-weight:700}
+.e .dt b{display:block;font-family:Amita;font-size:26px}
+.e h3{font-size:20px;color:var(--ink)}.e p{font-size:15.5px;color:var(--mut)}
+/* leadership */
+.lead-g{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;text-align:center}
+.lp i{width:110px;height:110px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-style:normal;font-family:Amita;font-size:36px;color:#fff;background:linear-gradient(135deg,var(--pk),var(--pl));border:5px solid var(--rose)}
+.lp b{display:block;font-size:18px}.lp small{color:var(--pl);font-weight:600}
+footer{background:var(--pd);color:#e8cfe0;padding:70px 0 26px;margin-top:100px;border-radius:50px 50px 0 0}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .logo b{color:#fff}footer .logo small{color:#d7b8cc}
+footer h4{font-family:Amita;color:var(--pk);font-size:21px;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:16.5px}
+.fb{padding-top:20px;font-size:14px}
+@media (max-width:1000px){
+ nav,.hd>.btn{display:none}.burger{display:block}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:86px;left:0;right:0;background:#fffbfc;padding:10px 22px 20px;box-shadow:0 20px 30px -12px rgba(0,0,0,.15)}
+ header.open nav a{padding:11px 0;border-bottom:1px solid #f3dfe6}
+ .hg,.mc{grid-template-columns:1fr}.circ{max-width:420px;margin:0 auto}.bub.b1{left:0}
+ .ben,.ev{grid-template-columns:1fr 1fr}.dist{grid-template-columns:1fr 1fr}.lead-g{grid-template-columns:repeat(3,1fr)}
+ .mc{padding:36px 24px}.card{margin:0 auto}.fg{grid-template-columns:1fr 1fr}.sec{padding:70px 0}
+}
+@media (max-width:560px){.ben,.ev,.fg{grid-template-columns:1fr}.lead-g{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header data-header>
+ <div class="wrap hd">
+  <a class="logo" href="#"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="24" fill="#fde8ee"/><g fill="#6b1f5c"><path d="M25 8c3 5 3 9 0 13-3-4-3-8 0-13z"/><path d="M25 21c5-3 10-3 14 0-4 4-9 4-14 0z" opacity=".75"/><path d="M25 21c-5-3-10-3-14 0 4 4 9 4 14 0z" opacity=".75"/><path d="M14 32c5 0 9 2 11 6 2-4 6-6 11-6-2 6-6 9-11 9s-9-3-11-9z" fill="#e8a33d"/></g></svg><span><b>महिला शक्ति मंच</b><small>महिलाओं का, महिलाओं के लिए</small></span></a>
+  <nav><a href="#labh">सदस्यता के लाभ</a><a href="#sadasya">सदस्य बनें</a><a href="#karyakram">कार्यक्रम</a><a href="#netritva">नेतृत्व</a><a href="../admin-premium.html">एडमिन डेमो</a></nav>
+  <a class="btn btn-p" href="../member-portal.html?o=ms">सदस्य बनें</a>
+  <button class="burger" data-menu aria-label="मेन्यू"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hg">
+  <div class="rv"><span class="chip">🌸 उत्तर प्रदेश की 30,000+ महिलाओं का मंच</span>
+   <h1>जब बहनें साथ आती हैं, <span>बदलाव</span> आता है</h1>
+   <p class="lead">स्वयं सहायता समूह, हुनर की ट्रेनिंग, कानूनी जानकारी और हर महीने की बैठक। आज ही सदस्य बनें और अपना पहचान पत्र पाएँ।</p>
+   <div class="ctas"><a class="btn btn-p" href="../member-portal.html?o=ms">ऑनलाइन सदस्य बनें</a><a class="btn btn-o" href="#labh">लाभ देखें</a></div></div>
+  <div class="circ rv"><div class="orb"></div><img src="../img/tribal-women.jpg" alt="मुस्कुराती हुई महिलाएँ">
+   <div class="bub b1"><div class="avs"><i style="background:#6b1f5c">सु</i><i style="background:#e8a33d">री</i><i style="background:#c2577a">मी</i></div><span><b>30,000+</b><br>सदस्याएँ</span></div>
+   <div class="bub b2">🏆 <span><b>1,400</b><br>बचत समूह</span></div></div>
+ </div>
+</section>
+<section class="sec" id="labh" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv"><span class="chip">सदस्यता के लाभ</span><h2>सदस्य बनकर आपको क्या मिलेगा</h2><p>मंच की हर सदस्या को ये सुविधाएँ मिलती हैं, चाहे वह गाँव में हो या शहर में।</p></div>
+  <div class="ben">
+   <div class="bn rv"><div class="ic" style="background:#fde8ee">💰</div><h3>बचत समूह से जुड़ाव</h3><p>अपने गाँव के समूह में बचत करें और कम ब्याज पर कर्ज़ पाएँ।</p></div>
+   <div class="bn rv"><div class="ic" style="background:#fff3dc">🧵</div><h3>मुफ़्त हुनर ट्रेनिंग</h3><p>सिलाई, ब्यूटी, कंप्यूटर और खाद्य प्रसंस्करण की ट्रेनिंग।</p></div>
+   <div class="bn rv"><div class="ic" style="background:#f3ecf6">⚖️</div><h3>कानूनी जानकारी</h3><p>महिला अधिकार, संपत्ति और घरेलू हिंसा पर मुफ़्त सलाह शिविर।</p></div>
+   <div class="bn rv"><div class="ic" style="background:#e8f6ee">🏥</div><h3>स्वास्थ्य शिविर</h3><p>महिलाओं और बच्चियों के लिए हर तीन महीने मुफ़्त जाँच।</p></div>
+   <div class="bn rv"><div class="ic" style="background:#e6f1fb">📋</div><h3>सरकारी योजनाएँ</h3><p>पेंशन, राशन और योजनाओं के फ़ॉर्म भरने में मदद।</p></div>
+   <div class="bn rv"><div class="ic" style="background:#fde8ee">🪪</div><h3>पहचान पत्र और प्रमाण पत्र</h3><p>सदस्यता का डिजिटल आईडी कार्ड और प्रमाण पत्र, उसी दिन।</p></div>
+  </div>
+ </div>
+</section>
+<section id="sadasya">
+ <div class="wrap"><div class="mc rv">
+  <div><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">सदस्य बनें</span><h2>सिर्फ़ 3 कदम में सदस्यता</h2><p>ऑनलाइन फ़ॉर्म भरें, UPI से शुल्क दें, और मंज़ूरी के बाद अपना कार्ड डाउनलोड करें।</p>
+   <ol><li>फ़ॉर्म भरें और फ़ोटो लगाएँ</li><li>₹XXX सदस्यता शुल्क UPI से भरें</li><li>आईडी कार्ड और प्रमाण पत्र डाउनलोड करें</li></ol>
+   <a class="btn btn-k" href="../member-portal.html?o=ms">अभी आवेदन करें</a></div>
+  <div class="card"><div class="t"><b>महिला शक्ति मंच</b><span>सक्रिय सदस्य</span></div>
+   <div class="m"><div class="ph">सी</div><div><h4>सीमा देवी</h4><small>ब्लॉक संयोजिका, बाराबंकी</small></div></div>
+   <div class="row"><div><small>सदस्य आईडी</small><b>MSM-UP-08841</b></div><div><small>मान्य</small><b>मार्च 2027</b></div></div></div>
+ </div></div>
+</section>
+<section class="sec" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="sh rv"><span class="chip">हमारी पहुँच</span><h2>ज़िलेवार सदस्याएँ</h2></div>
+  <div class="dist rv">
+   <div class="d"><div><b>लखनऊ</b><small>142 समूह</small></div><span>4,210</span></div>
+   <div class="d"><div><b>बाराबंकी</b><small>118 समूह</small></div><span>3,640</span></div>
+   <div class="d"><div><b>सीतापुर</b><small>96 समूह</small></div><span>2,980</span></div>
+   <div class="d"><div><b>उन्नाव</b><small>88 समूह</small></div><span>2,450</span></div>
+   <div class="d"><div><b>रायबरेली</b><small>81 समूह</small></div><span>2,310</span></div>
+   <div class="d"><div><b>हरदोई</b><small>74 समूह</small></div><span>2,060</span></div>
+   <div class="d"><div><b>कानपुर</b><small>70 समूह</small></div><span>1,980</span></div>
+   <div class="d"><div><b>+ 14 ज़िले</b><small>810 समूह</small></div><span>10,400</span></div>
+  </div>
+ </div>
+</section>
+<section class="sec" id="karyakram">
+ <div class="wrap">
+  <div class="sh rv"><span class="chip">आने वाले कार्यक्रम</span><h2>कैलेंडर में जोड़ लीजिए</h2></div>
+  <div class="ev">
+   <div class="e rv"><img src="../img/women.jpg" alt=""><div class="b"><div class="dt"><div><b>14</b>दिसं</div></div><div><h3>सिलाई प्रशिक्षण बैच</h3><p>बाराबंकी केंद्र, 3 महीने, मुफ़्त</p></div></div></div>
+   <div class="e rv"><img src="../img/health-camp.jpg" alt=""><div class="b"><div class="dt"><div><b>20</b>दिसं</div></div><div><h3>महिला स्वास्थ्य शिविर</h3><p>सीतापुर, सुबह 10 बजे से</p></div></div></div>
+   <div class="e rv"><img src="../img/women-farmers.jpg" alt=""><div class="b"><div class="dt"><div><b>08</b>जन</div></div><div><h3>महिला किसान सम्मेलन</h3><p>लखनऊ, 1,000 सदस्याएँ</p></div></div></div>
+  </div>
+ </div>
+</section>
+<section class="sec" id="netritva" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh rv"><span class="chip">नेतृत्व</span><h2>हमारी पदाधिकारी</h2></div>
+  <div class="lead-g rv">
+   <div class="lp"><i>शा</i><b>शारदा मिश्रा</b><small>प्रदेश अध्यक्ष</small></div>
+   <div class="lp"><i>न</i><b>नसरीन बानो</b><small>प्रदेश सचिव</small></div>
+   <div class="lp"><i>रा</i><b>राधा यादव</b><small>कोषाध्यक्ष</small></div>
+   <div class="lp"><i>की</i><b>किरण पाल</b><small>प्रशिक्षण प्रमुख</small></div>
+   <div class="lp"><i>मा</i><b>माया वर्मा</b><small>कानूनी प्रकोष्ठ</small></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="24" fill="#f59fb4"/><path d="M25 8c3 5 3 9 0 13-3-4-3-8 0-13z" fill="#3f0f36"/></svg><span><b>महिला शक्ति मंच</b><small>पंजीकृत सोसाइटी · XXXX/2013</small></span></a></div>
+   <div><h4>सदस्य</h4><ul><li><a href="../member-portal.html?o=ms">सदस्य बनें</a></li><li><a href="../member-portal.html?o=ms">सदस्य सत्यापन</a></li><li><a href="../member-portal.html?o=ms">आईडी कार्ड</a></li><li><a href="../admin-premium.html">एडमिन पैनल (डेमो)</a></li></ul></div>
+   <div><h4>मंच</h4><ul><li><a href="#labh">लाभ</a></li><li><a href="#karyakram">कार्यक्रम</a></li><li><a href="#netritva">नेतृत्व</a></li></ul></div>
+   <div><h4>संपर्क</h4><ul><li>गोमती नगर, लखनऊ, उत्तर प्रदेश</li><li>+91 98XXX XXXXX</li><li>contact@example.org</li></ul></div>
+  </div>
+  <div class="fb">© 2026 महिला शक्ति मंच (डेमो)। <span class="photo-credit">डेमो वेबसाइट: Arvexa Filings। नाम, नंबर, शुल्क और आँकड़े सिर्फ़ नमूने हैं। <a href="../credits.html">Photo credits</a></span></div>
+ </div>
+</footer>
+<div class="demo-ribbon"><a href="/catalogue/premium"><b>DEMO</b>Premium &middot; Design 3</a><a href="../admin-premium.html">Admin demo</a></div>
+<button class="wa" type="button" aria-label="WhatsApp" data-toast="डेमो: आपकी वेबसाइट पर यह बटन आपके नंबर पर WhatsApp खोलेगा।"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1.1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.1 1.3c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3z"/></svg></button>
+<script src="../common.js" defer></script>
+</body>
+</html>
