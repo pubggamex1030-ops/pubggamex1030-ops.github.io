@@ -1,0 +1,222 @@
+/* ================================================================
+   Arvexa Filings - HERITAGE LIGHT  (v2, 2026-12-03)
+   Idea: saaf WHITE base + gehre EMERALD sections + GOLD sirf accent.
+   (v1 cream-on-cream feeka laga tha -> design-archive/heritage-light-v1-cream.css)
+   heritage.css ke baad load hota hai, sab rules html.light ke andar.
+   Rhythm (home): hero white -> marquee emerald -> who white ->
+   services EMERALD -> starter sage -> process white -> checker sage ->
+   quote EMERALD -> guides white -> faq sage -> CTA + footer emerald.
+   ================================================================ */
+html.light{
+  --bg:#FFFFFF;--bg2:#F3F6F3;--em:#0B3D2E;--em-l:#0E4A37;
+  --gold:#A57E35;--gold-l:#8C6A2A;
+  --hline:rgba(11,61,46,.13);--txt:#3B4A43;--ink:#0B3D2E;--muted:#5E6D66;--body-ink:#2E3C36;
+  --line:var(--hline);--tint:#F3F6F3;--cream:#F3F6F3;--gold-soft:rgba(201,164,92,.12);
+  --foil-deep:linear-gradient(100deg,#A8792A 0%,#DDB65A 25%,#8E6620 50%,#D3AC52 75%,#A57E35 100%);
+  --gold-rule:linear-gradient(90deg,transparent,#C9A45C 15%,#F0D690 50%,#C9A45C 85%,transparent);
+  --shadow:0 16px 40px rgba(11,61,46,.09);--shadow-lg:0 30px 70px rgba(11,61,46,.16);
+}
+html.light body{background:#fff;color:var(--body-ink)}
+html.light a{color:var(--gold)}
+html.light ::selection{background:var(--em);color:#fff}
+html.light .gold{background:var(--foil-deep);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:h-foil 6s ease-in-out infinite alternate}
+html.light .kicker,html.light .eyebrow{color:var(--gold)}
+html.light .muted{color:var(--muted)}
+
+/* ---------- Header: white + gold rule, light logo ---------- */
+html.light .site-header{background:rgba(255,255,255,.96);border-bottom:0;box-shadow:0 1px 0 rgba(11,61,46,.06)}
+html.light .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold-rule)}
+html.light .site-header.scrolled{background:rgba(255,255,255,.98);box-shadow:0 10px 30px rgba(11,61,46,.10)}
+html.light .site-header .brand img{content:url(../img/arvexa-logo-light-bg.svg)}
+html.light .brand:hover{filter:drop-shadow(0 0 10px rgba(165,126,53,.3))}
+html.light .nav-l>a,html.light .nav-r>a,html.light .nav-drop>button{color:var(--em)}
+html.light .nav-l>a:hover,html.light .nav-r>a:hover,html.light .nav-drop>button:hover,
+html.light .nav-l>a.active,html.light .nav-r>a.active,html.light .nav-drop.active>button{color:var(--gold)}
+html.light .nav-l>a.active,html.light .nav-r>a.active{box-shadow:inset 0 -2px 0 #C9A45C}
+html.light .nav-r>a.btn{background:var(--em);color:#F0D690;box-shadow:inset 0 0 0 1px #C9A45C}
+html.light .nav-r>a.btn:hover{background:#11553D;color:#fff}
+html.light .drop{background:#fff;border-color:rgba(201,164,92,.5)}
+html.light .drop a,html.light .drop strong{color:var(--em)}
+html.light .drop a:hover{background:var(--bg2)}
+html.light .drop .all{background:var(--bg2);color:var(--gold)}
+html.light .menu-btn span{background:var(--em)}
+
+/* ---------- Buttons ---------- */
+html.light .btn-gold{background:var(--foil);color:#1d1606}
+html.light .btn-outline-light,html.light .btn-outline{color:var(--em);border-color:var(--em)}
+html.light .btn-outline-light:hover,html.light .btn-outline:hover{background:var(--em);color:#fff}
+html.light .btn-emerald{background:var(--em);color:#F0D690;border:1px solid #C9A45C}
+html.light .btn-emerald:hover{background:#11553D;color:#fff}
+html.light .link-arrow{color:var(--gold)}
+
+/* ---------- Text colours (dark mein white the) ---------- */
+html.light .section-title,html.light .card h3,html.light .benefit h4,html.light .steps h3,html.light .faq summary,
+html.light .guide-body h3,html.light .content h2,html.light .content strong,html.light .prose strong,html.light .info-grid strong,
+html.light .prose h2,html.light .home-h .hero h1,html.light .sec-head h2,html.light .sec-title,html.light .who-h h3,
+html.light .svc h3,html.light .cert-grid h2,html.light .step h3,html.light .checker h2,
+html.light .bnf b,html.light .why b,html.light .quote blockquote,html.light .page-hero h1,html.light .side-cta h3,
+html.light .checklist li,html.light .side-links a,html.light .svc a{color:var(--em)}
+html.light .content h3,html.light .prose h3,html.light .faq-group h2{color:var(--gold-l)}
+html.light .crumbs{color:var(--muted)}
+html.light .side-links a:hover,html.light .side-links a.active{color:var(--gold)}
+html.light .who-h .rn,html.light .svc .no,html.light .bnf i{color:var(--gold)}
+html.light .fact b{background:var(--foil-deep);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Section heading ke neeche chhota gold divider */
+html.light .sec-head h2::after,html.light .section-title::after,html.light .cert-grid h2::after{content:"";display:block;width:80px;height:3px;margin-top:22px;background:var(--foil-deep)}
+html.light .center .section-title::after{margin-left:auto;margin-right:auto}
+
+/* ---------- Surfaces ---------- */
+html.light .section-tint,html.light .section-cream,html.light .sec-alt{background:var(--bg2);border-block:0}
+html.light .card,html.light .guide-card,html.light .info-grid div,html.light .contact-item,html.light .side-card,
+html.light .content .steps li,html.light .checklist li{background:#fff;border:1px solid rgba(11,61,46,.12)}
+html.light .card,html.light .guide-card{position:relative;box-shadow:0 2px 0 rgba(11,61,46,.03)}
+html.light .card::before,html.light .guide-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--foil-deep);z-index:1}
+html.light .card:hover,html.light .guide-card:hover{border-color:#C9A45C;box-shadow:0 22px 46px rgba(11,61,46,.12)}
+html.light .card-feature{border-color:#C9A45C}
+html.light .checklist li{border-left:3px solid #C9A45C}
+html.light .ic-box{background:var(--bg2);color:var(--gold);border-color:rgba(201,164,92,.6)}
+html.light .guide-top{background:linear-gradient(135deg,#0B3D2E,#0E4A37);border-bottom:2px solid #C9A45C}
+html.light .note{background:#FBF6EA;border-color:rgba(201,164,92,.5)}
+html.light .note strong{color:var(--gold-l)}
+html.light .prose th{background:var(--bg2);color:var(--em)}
+html.light .side-cta{background:var(--bg2);border:1px solid #C9A45C}
+html.light .faq{border-top:2px solid var(--em)}
+html.light .faq details{border-bottom-color:rgba(11,61,46,.14)}
+html.light .faq summary::after{color:var(--gold)!important}
+html.light .contact-form{box-shadow:var(--shadow-lg)}
+
+/* ---------- HOME: hero ---------- */
+html.light .home-h .hero{background:
+  radial-gradient(ellipse 45% 60% at 80% 45%,rgba(201,164,92,.16),transparent 70%),
+  radial-gradient(ellipse 70% 80% at 85% 50%,#EEF4F0 0%,#fff 70%)}
+html.light .facts{border-top:1px solid rgba(11,61,46,.14)}
+html.light .fact{border-right-color:rgba(11,61,46,.12)}
+/* Hero background: halki gold JAALI (grill) + seal ke peeche guilloche rosette */
+html.light .home-h .hero{position:relative;overflow:hidden}
+html.light .home-h .hero::before{display:block;content:"";position:absolute;inset:0;top:0;left:0;right:0;width:auto;height:auto;pointer-events:none;z-index:0;
+  background:url(../img/pattern-jaali.svg) center/44px 44px repeat;opacity:.28;
+  -webkit-mask-image:radial-gradient(ellipse 65% 95% at 78% 45%,#000 0%,rgba(0,0,0,.75) 45%,transparent 85%);
+          mask-image:radial-gradient(ellipse 65% 95% at 78% 45%,#000 0%,rgba(0,0,0,.75) 45%,transparent 85%)}
+html.light .home-h .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none;z-index:0;background:linear-gradient(transparent,#fff)}
+
+/* Seal: GOLD COIN medal (green hataya) */
+html.light .seal svg.ring circle:nth-of-type(1){stroke:#A57E35;stroke-opacity:1;stroke-width:2.5}
+html.light .seal svg.ring circle:nth-of-type(2){stroke:#B08433;stroke-opacity:.7;stroke-width:1.4}
+html.light .seal svg.ring text{fill:#8A6322;font-weight:800}
+html.light .seal .glow{inset:17%;border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#FFFFFF 0%,#FFF9EA 28%,#F6E7C1 62%,#E8CF92 100%);
+  border:3px solid #C9A45C;
+  box-shadow:inset 0 0 0 7px rgba(255,255,255,.85),inset 0 0 0 8.5px rgba(176,132,51,.55),inset 0 -14px 30px rgba(176,132,51,.18),
+             0 0 0 6px #fff,0 0 0 7.5px rgba(201,164,92,.9),0 28px 55px rgba(140,104,40,.28),0 0 70px rgba(225,191,112,.35);
+  animation:none;opacity:1;transform:none}
+html.light .seal .crest{inset:22%;width:56%;content:url(../img/arvexa-crest-light.svg);filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 8px 14px rgba(120,88,30,.28))}
+
+/* Marquee: emerald band */
+html.light .marq{background:var(--em);border-block:2px solid #C9A45C}
+html.light .marq-track{color:#F0D690}
+html.light .marq-track span::after{color:#E1BF70}
+
+/* Who we help + process: white, emerald lines */
+html.light .who-row,html.light .proc,html.light .why{border-top:2px solid var(--em)}
+html.light .who-h,html.light .step,html.light .why div{border-right-color:rgba(11,61,46,.12)}
+html.light .step .rn{-webkit-text-stroke:1.5px #A57E35}
+html.light .step:hover .rn{color:transparent;background:var(--foil-deep);-webkit-background-clip:text;background-clip:text}
+
+/* Starter (cert) section: sage + cream certificate */
+html.light .cert-sec{background:var(--bg2)}
+html.light .bnf{border-bottom-color:rgba(11,61,46,.12)}
+html.light .cert{background:linear-gradient(160deg,#FFFDF6,#FBF1D9);box-shadow:0 30px 70px rgba(11,61,46,.18)}
+
+/* Document checker: white card on sage, gold frame */
+html.light .checker{background:#fff;border:1px solid rgba(201,164,92,.7);outline:1px solid rgba(201,164,92,.45);outline-offset:-10px;box-shadow:var(--shadow)}
+html.light .meter{background:var(--bg2);border-color:rgba(11,61,46,.12)}
+html.light .meter .num span{background:var(--foil-deep);-webkit-background-clip:text;background-clip:text}
+html.light .meter .bar{background:rgba(11,61,46,.1)}
+html.light .meter .msg{color:var(--em)}
+html.light .checks label{color:var(--em);background:#fff;border-color:rgba(11,61,46,.14)}
+html.light .checks input{border-color:var(--em)}
+html.light .checks label:has(input:checked){background:#F3F6F3;border-color:#C9A45C;color:var(--em)}
+
+/* Inner page hero: white -> sage, gold line */
+html.light .page-hero{background:radial-gradient(ellipse 60% 90% at 88% 50%,#EAF1EC,#fff 70%);border-bottom:2px solid #C9A45C}
+html.light .page-hero::before{opacity:.08}
+
+/* ================= DARK EMERALD ISLANDS ================= */
+/* services list (home), quote, CTA, footer, service image hero, pack head */
+html.light #services,html.light .quote,html.light .cta-h,html.light .site-footer,html.light .svc-hero,html.light .pack-head{
+  --gold:#C9A45C;--gold-l:#E8CF94;--hline:rgba(201,164,92,.28);--txt:rgba(255,255,255,.78);
+  --muted:rgba(255,255,255,.66);--body-ink:rgba(255,255,255,.8);color:#fff
+}
+html.light #services{background:radial-gradient(ellipse 70% 80% at 80% 0%,#0E4A37,#05201A 70%);border-block:2px solid #C9A45C}
+html.light #services .sec-head h2,html.light #services .svc h3,html.light #services .svc a{color:#fff}
+html.light #services .gold,html.light .quote .gold,html.light .cta-h .gold,html.light .svc-hero .gold,html.light .site-footer .gold{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+html.light #services .svc{border-top:1px solid #C9A45C}
+html.light #services .svc a{border-bottom-color:rgba(201,164,92,.28)}
+html.light #services .svc .no{color:#C9A45C}
+html.light #services .svc .arr{border-color:#C9A45C;color:#E8CF94}
+html.light #services .svc a:hover,html.light #services .svc a:hover h3,html.light #services .svc a:hover p,html.light #services .svc a:hover .no{color:#1d1606}
+html.light #services .sec-head h2::after{background:var(--foil)}
+html.light .quote{background:radial-gradient(ellipse at 50% 50%,#0E4A37,#05201A 75%);border-block:2px solid #C9A45C}
+html.light .quote blockquote,html.light .quote .why b,html.light .quote h2,html.light .quote h3{color:#fff}
+html.light .quote .why{border-top:1px solid #C9A45C}
+html.light .quote .why div{border-right-color:rgba(201,164,92,.28)}
+html.light .quote .why span{color:rgba(255,255,255,.75)}
+html.light .cta-h{background:radial-gradient(ellipse at 50% 100%,#0E4A37,#05201A 70%);border-top:2px solid #C9A45C}
+html.light .cta-h h2{color:#fff}
+html.light .cta-h .btn-outline-light,html.light .cta-h .btn-outline,html.light .svc-hero .btn-outline-light,html.light .svc-hero .btn-outline{color:#C9A45C;border-color:#C9A45C}
+html.light .cta-h .btn-outline-light:hover,html.light .cta-h .btn-outline:hover{background:rgba(201,164,92,.12);color:#E8CF94}
+html.light .site-footer{background:#03170F}
+html.light .svc-hero h1{color:#fff}
+html.light .svc-hero .crumbs{color:rgba(255,255,255,.55)}
+
+@media (max-width:960px){
+  html.light .nav{background:#fff}
+}
+
+/* ---------- Theme switch button (dark <-> light) ---------- */
+.theme-switch{position:fixed;left:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+  border:1px solid #C9A45C;background:#05201A;color:#E8CF94;font:700 .72rem/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+html.light .theme-switch{background:#fff;color:#0B3D2E;border-color:#A57E35}
+html.shot .theme-switch{display:none}
+
+/* ================= POLISH (inner pages) ================= */
+/* .on-dark sections (contact etc.) light mein white */
+html.light .on-dark:not(.page-hero){background:#fff;color:var(--body-ink)}
+html.light .on-dark .section-title,html.light .on-dark h2,html.light .on-dark h3,html.light .on-dark .benefit h4{color:var(--em)}
+html.light .on-dark .section-sub,html.light .on-dark .benefit p{color:var(--txt)}
+html.light .on-dark .ic-box{background:var(--bg2);color:var(--gold)}
+html.light .contact-item strong{color:var(--em)}
+html.light .contact-item span span,html.light .contact-item>span>span{color:var(--muted)}
+html.light .contact-item:hover{border-color:#C9A45C;box-shadow:var(--shadow)}
+/* pack head (About card) = proper emerald */
+html.light .pack-head{background:radial-gradient(ellipse at 30% 0%,#0E4A37,#05201A 80%);border-bottom:2px solid #C9A45C}
+html.light .pack-head h3{color:#fff}
+html.light .pack-head p{color:rgba(255,255,255,.75)}
+html.light .pack{border:1px solid rgba(201,164,92,.6)}
+/* Inner page hero: wahi square grill, right side pe */
+html.light .page-hero:not(.svc-hero){overflow:hidden}
+html.light .page-hero:not(.svc-hero)::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;display:block;border:0;
+  background:url(../img/pattern-jaali.svg) center/44px 44px repeat;opacity:.22;
+  -webkit-mask-image:radial-gradient(ellipse 50% 110% at 88% 50%,#000 0%,rgba(0,0,0,.6) 45%,transparent 80%);
+          mask-image:radial-gradient(ellipse 50% 110% at 88% 50%,#000 0%,rgba(0,0,0,.6) 45%,transparent 80%)}
+html.light .page-hero::before{z-index:1}
+/* Form fields: emerald focus */
+html.light .contact-form .field input:focus,html.light .contact-form .field select:focus,html.light .contact-form .field textarea:focus{outline:0;border-color:#0B3D2E;box-shadow:0 0 0 3px rgba(201,164,92,.25)}
+/* Scrollbar + small touches */
+html.light{scrollbar-color:#C9A45C #F3F6F3}
+html.light .badge{box-shadow:0 4px 12px rgba(165,126,53,.25)}
+
+/* ================= MOBILE fixes ================= */
+html.light .page-hero.svc-hero{background:#04190F;border-bottom:2px solid #C9A45C}
+@media (max-width:960px){
+  html.light .home-h .hero::before{opacity:.13;
+    -webkit-mask-image:radial-gradient(ellipse 90% 45% at 50% 100%,#000 0%,rgba(0,0,0,.5) 50%,transparent 85%);
+            mask-image:radial-gradient(ellipse 90% 45% at 50% 100%,#000 0%,rgba(0,0,0,.5) 50%,transparent 85%)}
+  html.light .page-hero:not(.svc-hero)::after{opacity:.14}
+}
+
+/* light: white cards pe crest ka light version; process hover ka halka rang */
+html.light .side-cta .side-crest{content:url(../img/arvexa-crest-light.svg)}
+html.light .step:hover{background-color:#fff;box-shadow:inset 0 0 0 1px #C9A45C,0 18px 40px rgba(11,61,46,.12)}
+html.light .content .steps li:hover{border-color:#C9A45C;box-shadow:0 18px 40px rgba(11,61,46,.12)}
