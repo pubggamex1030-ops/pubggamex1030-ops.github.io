@@ -6,7 +6,7 @@
                   - Khali:        form bharne pe WhatsApp khul jayega, details ke saath (phone hona chahiye)
 ================================================================ */
 var ARVEXA = {
-  phone: "7597733534",
+  phone: "6377725640",
   formEndpoint: "",
   waText: "Hello Arvexa Filings, I would like information about registration for my NGO."
 };
