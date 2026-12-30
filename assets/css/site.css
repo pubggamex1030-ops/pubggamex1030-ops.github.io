@@ -178,3 +178,4 @@ body{font-size:16.5px}.wrap{padding:0 20px}.page-hero.has-orb{padding-bottom:0}
 .wk .br img{aspect-ratio:900/484}.wk .link-arrow{margin-top:auto}
 /* About: Sagar */
 .who-talk{grid-template-columns:.8fr 1.2fr}.face{margin:0}.face img{width:100%;max-width:430px;border-radius:var(--r);aspect-ratio:4/5;object-fit:cover}.who-talk h3{font-size:28px;margin-top:8px}.who-talk .role{color:var(--g);font-weight:700;margin-bottom:16px}@media(max-width:860px){.who-talk{grid-template-columns:minmax(0,1fr)}.face img{max-width:340px}}
+@media(min-width:1241px) and (max-width:1340px){.nav{gap:21px}}
